@@ -24,14 +24,13 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; color-scheme: dark; }
 
-    /* Ambient animated background */
+    /* Ambient static background (zero GPU repaint lag) */
     .bg-glow {
-      position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
       background:
-        radial-gradient(circle at 20% 18%, rgba(26, 159, 255, 0.19), transparent 34%),
-        radial-gradient(circle at 82% 24%, rgba(0, 212, 170, 0.15), transparent 32%),
-        radial-gradient(circle at 52% 84%, rgba(155, 123, 255, 0.12), transparent 38%);
-      animation: bgDrift 14s ease-in-out infinite alternate;
+        radial-gradient(circle at 18% 14%, rgba(26, 159, 255, 0.16), transparent 36%),
+        radial-gradient(circle at 84% 20%, rgba(0, 212, 170, 0.12), transparent 34%),
+        radial-gradient(circle at 50% 88%, rgba(155, 123, 255, 0.10), transparent 40%);
     }
 
     body {
@@ -72,11 +71,6 @@
       animation: fadeUp 0.6s ease-out both;
     }
     @media (max-width: 760px) { .hero { grid-template-columns: 1fr; padding: 24px 20px; } }
-    .hero::before {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.035) 50%, transparent 70%);
-      transform: translateX(-100%); animation: shimmer 7s ease-in-out infinite; pointer-events: none;
-    }
 
     .badge {
       display: inline-flex; align-items: center; gap: 8px;
@@ -101,7 +95,7 @@
     .sticky-nav {
       position: sticky; top: 10px; z-index: 50;
       display: flex; flex-wrap: wrap; gap: 6px; padding: 7px; margin-bottom: 24px;
-      background: rgba(12, 16, 24, 0.85); backdrop-filter: blur(16px);
+      background: rgba(12, 16, 24, 0.94); backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 15px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
@@ -121,9 +115,10 @@
       color: var(--accent); font-size: 14px; font-weight: 800;
     }
     .card {
-      background: var(--card); backdrop-filter: blur(16px);
+      background: rgba(18, 24, 35, 0.92);
       border: 1px solid var(--card-border); border-radius: var(--radius);
-      padding: 22px; transition: border-color 0.25s;
+      padding: 22px; transition: border-color 0.2s, box-shadow 0.2s;
+      contain: layout paint;
     }
     .card + .card { margin-top: 14px; }
     .subhead { font-size: 15.5px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
