@@ -582,6 +582,7 @@
       <div class="card">
         <div class="keys-grid">
           <div class="key-card"><div class="key-combo"><kbd>•••</kbd> → <span>розетка</span></div><div class="key-desc">Быстрое меню: Decky Loader, PowerTools и лимиты FPS/TDP.</div></div>
+          <div class="key-card"><div class="key-combo"><kbd>−</kbd> + <kbd>+</kbd></div><div class="key-desc">Одновременно — показать / скрыть меню и полосы Eden во всех играх.</div></div>
           <div class="key-card"><div class="key-combo"><kbd>Steam</kbd> + <kbd>B</kbd></div><div class="key-desc">Зажать на 3 сек — принудительно закрыть зависшую игру.</div></div>
           <div class="key-card"><div class="key-combo"><kbd>Steam</kbd> + <kbd>X</kbd></div><div class="key-desc">Вызвать экранную клавиатуру в любой момент.</div></div>
           <div class="key-card"><div class="key-combo"><kbd>Steam</kbd> + <kbd>Прав. стик</kbd></div><div class="key-desc">Курсор мыши в меню эмулятора (клик — <kbd>R2</kbd>).</div></div>
@@ -1108,12 +1109,28 @@
             <li><span class="step-badge">4</span><div><strong>Бэкап сохранений (Save Data):</strong> <strong>ПКМ по игре → <code>Open Save Data Location</code></strong> — просто скопируйте содержимое папки на ПК или флешку.</div></li>
             <li><span class="step-badge">5</span><div><strong>Моды / патчи 60 FPS / русификаторы:</strong> <strong>ПКМ по игре → <code>Open Mod Data Location</code></strong> → положите папку мода внутрь → в <code>Properties → Add-Ons</code> убедитесь, что галочка включена.</div></li>
             <li><span class="step-badge">6</span><div><strong>Обновление ключей и прошивки (для новых релизов):</strong> скопируйте свежие <code>prod.keys</code>/<code>title.keys</code> в <code>~/.local/share/eden/keys</code>, а прошивку установите через <code>Tools → Install Firmware</code>.</div></li>
+            <li><span class="step-badge">7</span><div><strong>Скрыть или показать верхнее меню и полосы Eden во время игры:</strong> нажмите одновременно кнопки <kbd>−</kbd> и <kbd>+</kbd> (<code>Minus + Plus</code>) — работает во всех играх.</div></li>
+          </ul>
+        </div>
+
+        <!-- Как запустить игру через второй эмулятор (Ryubing) -->
+        <div class="card">
+          <div class="subhead">4. Как запустить игру через второй эмулятор (Ryubing 1.4.0)</div>
+          <p style="font-size: 13px; color: var(--muted);">
+            Если какая-то игра тормозит, вылетает или показывает чёрный экран в Eden — запустите её через запасной <strong>Ryubing</strong>:
+          </p>
+          <ul class="steps">
+            <li><span class="step-badge">1</span><div>Перейдите в <strong>Desktop Mode</strong> (кнопка <kbd>Steam</kbd> → Выключение → Переключиться на рабочий стол).</div></li>
+            <li><span class="step-badge">2</span><div>Дважды нажмите ярлык <strong><code>Ryubing (Switch)</code></strong> на рабочем столе.</div></li>
+            <li><span class="step-badge">3</span><div>Чтобы все игры сразу были в списке: <code>Options → Settings → General → Game Directories</code> → нажмите <code>Add</code> → выберите <code>~/Games/Switch</code> → <code>Apply</code> / <code>Save</code>.<br/>Либо запустите одну игру разово: <code>File → Load Application from File...</code> и выберите нужный <code>.nsp</code>.</div></li>
+            <li><span class="step-badge">4</span><div><strong>Если нужно добавить обновление или DLC:</strong> нажмите правой кнопкой по игре в списке → <code>Manage Title Updates</code> (или <code>Manage DLC</code>) → <code>Add</code> → выберите файл <code>.nsp</code> → <code>Save</code>.</div></li>
+            <li><span class="step-badge">5</span><div>Запустите игру двойным кликом. Для полного экрана можно нажать <code>F11</code> (или <code>Options → Toggle Fullscreen</code>).</div></li>
           </ul>
         </div>
 
         <!-- Частые проблемы в Eden -->
         <div class="card">
-          <div class="subhead">4. Быстрое решение проблем в Eden</div>
+          <div class="subhead">5. Быстрое решение проблем в Eden</div>
           <div class="faq-item">
             <button class="faq-q" onclick="toggleFaq(this)"><span>Игра не появляется в списке Eden</span><span class="arrow">▼</span></button>
             <div class="faq-a">1) Проверьте расширение файла: должно быть <code>.nsp</code> или <code>.xci</code> (<code>.nsz</code> эмулятор не видит!).<br/>2) Убедитесь, что файл лежит в <code>~/Games/Switch</code>.<br/>3) Нажмите <code>F5</code> или перезапустите Eden.</div>
