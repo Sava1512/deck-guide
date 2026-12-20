@@ -927,52 +927,173 @@
 
         <!-- Оптимальные настройки Eden -->
         <div class="card">
-          <div class="subhead">2. Оптимальные настройки Eden (Emulation → Configure)</div>
+          <div class="subhead">2. Подробный разбор настроек Eden (Меню → Emulation → Configure)</div>
+          <p style="font-size: 13px; color: var(--muted); margin-bottom: 10px;">
+            В скобках оставлены английские названия пунктов из самого меню, чтобы их было легко найти глазами.
+          </p>
           <div class="eden-subtabs">
-            <button class="eden-sub-btn active" onclick="openEdenSub(0, this)">Graphics</button>
-            <button class="eden-sub-btn" onclick="openEdenSub(1, this)">Adv. Graphics</button>
-            <button class="eden-sub-btn" onclick="openEdenSub(2, this)">CPU &amp; System</button>
-            <button class="eden-sub-btn" onclick="openEdenSub(3, this)">Controls &amp; Audio</button>
+            <button class="eden-sub-btn active" onclick="openEdenSub(0, this)">Графика</button>
+            <button class="eden-sub-btn" onclick="openEdenSub(1, this)">Дополнительно</button>
+            <button class="eden-sub-btn" onclick="openEdenSub(2, this)">Процессор и система</button>
+            <button class="eden-sub-btn" onclick="openEdenSub(3, this)">Управление и звук</button>
           </div>
 
+          <!-- Графика -->
           <div class="eden-sub-pane active">
             <div class="set-grid">
-              <div class="set-row"><span class="set-name">API</span><span class="set-val">Vulkan</span><div class="set-note">Обязательно для Steam Deck (OpenGL работает заметно медленнее).</div></div>
-              <div class="set-row"><span class="set-name">Use disk pipeline cache</span><span class="set-val">ON</span><div class="set-note">Сохраняет скомпилированные шейдеры, чтобы игра не фризила повторно.</div></div>
-              <div class="set-row"><span class="set-name">Use asynchronous GPU emulation</span><span class="set-val">ON</span><div class="set-note">Заметный прирост FPS на портативном железе.</div></div>
-              <div class="set-row"><span class="set-name">Accelerate ASTC texture decoding</span><span class="set-val">ON</span><div class="set-note">Ускоряет загрузку текстур в Mario Wonder и Zelda.</div></div>
-              <div class="set-row"><span class="set-name">Resolution</span><span class="set-val blue">1x (720p / 1080p)</span><div class="set-note">Для экрана Steam Deck (1280×800) выше 1x ставить не нужно.</div></div>
-              <div class="set-row"><span class="set-name">Window Adapting Filter</span><span class="set-val blue">Bilinear / FSR</span><div class="set-note">FSR добавляет резкости в Handheld-режиме.</div></div>
-              <div class="set-row"><span class="set-name">Anti-Aliasing</span><span class="set-val blue">None / FXAA</span><div class="set-note">SMAA может слегка съесть FPS без сильной разницы на 7" экране.</div></div>
-              <div class="set-row"><span class="set-name">Mode (в нижней панели)</span><span class="set-val blue">Handheld</span><div class="set-note">В Handheld меньше нагрузка (720p); Docked (1080p) ставьте для ТВ или 2D-игр.</div></div>
+              <div class="set-row">
+                <span class="set-name">Способ вывода картинки <code style="font-weight:400;">(API)</code></span>
+                <span class="set-val">Vulkan</span>
+                <div class="set-note"><strong>За что отвечает:</strong> как программа общается с видеочипом Steam Deck. <strong>Что ставить:</strong> почти всегда <strong>Vulkan</strong> — он быстрее и стабильнее. На <em>OpenGL</em> переключайтесь только в редких случаях, если игра вообще не запускается или вся картинка в цветных квадратах.</div>
+              </div>
+              <div class="set-row">
+                <span class="set-name">Сохранение графических заготовок <code style="font-weight:400;">(Use disk pipeline cache)</code></span>
+                <span class="set-val">Вкл (ON)</span>
+                <div class="set-note"><strong>За что отвечает:</strong> запоминает уже прорисованные спецэффекты на диске. <strong>Что ставить:</strong> всегда <strong>Вкл</strong>. При первом прохождении уровня игра может чуть дёрнуться, зато при следующем запуске всё пойдёт гладко. Выключайте только если после обновления эмулятора картинка «сломалась» (и очистите старый кеш).</div>
+              </div>
+              <div class="set-row">
+                <span class="set-name">Ускоренная работа с видеочипом <code style="font-weight:400;">(Asynchronous GPU emulation)</code></span>
+                <span class="set-val">Вкл (ON)</span>
+                <div class="set-note"><strong>За что отвечает:</strong> позволяет процессору и видеочипу работать одновременно, не дожидаясь друг друга. <strong>Что ставить:</strong> всегда <strong>Вкл</strong> — даёт заметный прирост скорости. Отключайте только если в конкретной игре странно мигает или дёргается изображение.</div>
+              </div>
+              <div class="set-row">
+                <span class="set-name">Быстрая распаковка текстур <code style="font-weight:400;">(Accelerate ASTC decoding)</code></span>
+                <span class="set-val">Вкл (ON)</span>
+                <div class="set-note"><strong>За что отвечает:</strong> помогает видеочипу быстро открывать сжатые картинки из игр Nintendo. <strong>Что ставить:</strong> <strong>Вкл</strong> (особенно полезно в Mario Wonder и Zelda). Если вдруг появятся чёрные пятна на стенах или земле — выключите для этой игры.</div>
+              </div>
+              <div class="set-row">
+                <span class="set-name">Чёткость / разрешение <code style="font-weight:400;">(Resolution)</code></span>
+                <span class="set-val blue">1x (720p / 1080p)</span>
+                <div class="set-note"><strong>За что отвечает:</strong> насколько мелкой и чёткой рисуется картинка. <strong>Что ставить:</strong> для экрана Steam Deck идеально <strong>1x</strong>. Если тяжёлая игра тормозит — опустите до <em>0.75x</em> (чуть мягче, но быстрее). Ставить <em>2x</em> имеет смысл только в лёгких 2D-играх или при подключении к большому телевизору.</div>
+              </div>
+              <div class="set-row">
+                <span class="set-name">Способ растягивания картинки <code style="font-weight:400;">(Window Adapting Filter)</code></span>
+                <span class="set-val blue">Bilinear или FSR</span>
+                <div class="set-note"><strong>За что отвечает:</strong> как картинка подгоняется под экран приставки. <strong>Что ставить:</strong> <em>Bilinear</em> — мягко и по умолчанию; <strong>FSR</strong> — делает края объектов чуть резче (удобно, если играете в портативном режиме или снизили разрешение до 0.75x).</div>
+              </div>
+              <div class="set-row">
+                <span class="set-name">Сглаживание лесенок <code style="font-weight:400;">(Anti-Aliasing)</code></span>
+                <span class="set-val blue">Нет / FXAA</span>
+                <div class="set-note"><strong>За что отвечает:</strong> убирает «ступеньки» на наклонных краях. <strong>Что ставить:</strong> <strong>Нет</strong> (максимум скорости) или <em>FXAA</em> (лёгкое сглаживание почти без потери кадров). Тяжёлое <em>SMAA</em> на небольшом экране Steam Deck почти не заметно, а скорость снижает.</div>
+              </div>
+              <div class="set-row">
+                <span class="set-name">Режим приставки <code style="font-weight:400;">(Handheld / Docked)</code></span>
+                <span class="set-val blue">Портативный (Handheld)</span>
+                <div class="set-note"><strong>За что отвечает:</strong> притворяется, что Switch сейчас в руках (720p) или стоит в док-станции у ТВ (1080p). <strong>Что ставить:</strong> для экрана Steam Deck в 3D-играх лучше <strong>Handheld</strong> (быстрее и дольше батарея). Для 2D-игр (Mario U Deluxe, Metroid Dread) смело ставьте <em>Docked</em> — они всё равно держат максимум кадров.</div>
+              </div>
+              <div class="set-row">
+                <span class="set-name">Синхронизация кадров <code style="font-weight:400;">(VSync)</code></span>
+                <span class="set-val">Вкл (FIFO)</span>
+                <div class="set-note"><strong>За что отвечает:</strong> убирает горизонтальный «разрыв» картинки при движении. <strong>Что ставить:</strong> <strong>Вкл (FIFO)</strong> — ровное изображение без полос. Выключайте только если хотите снизить задержку кнопок и не боитесь редких разрывов кадра.</div>
+              </div>
             </div>
           </div>
 
+          <!-- Дополнительно -->
           <div class="eden-sub-pane">
             <div class="set-grid">
-              <div class="set-row"><span class="set-name">Accuracy Level</span><span class="set-val">Normal</span><div class="set-note">Ставьте High только если в конкретной игре мерцают текстуры или тени.</div></div>
-              <div class="set-row"><span class="set-name">Enable asynchronous presentation</span><span class="set-val">ON</span><div class="set-note">Делает фреймтайм плавнее в Vulkan.</div></div>
-              <div class="set-row"><span class="set-name">Use asynchronous shader building</span><span class="set-val">ON</span><div class="set-note">Убирает резкие подвисания при появлении новых эффектов.</div></div>
-              <div class="set-row"><span class="set-name">Force maximum clocks</span><span class="set-val blue">OFF</span><div class="set-note">На Steam Deck лучше держать OFF, частотами управляет PowerTools.</div></div>
-              <div class="set-row"><span class="set-name">Use reactive flushing</span><span class="set-val">ON</span><div class="set-note">Помогает избежать графических артефактов в 3D-играх.</div></div>
+              <div class="set-row">
+                <span class="set-name">Точность прорисовки <code style="font-weight:400;">(Accuracy Level)</code></span>
+                <span class="set-val">Обычная (Normal)</span>
+                <div class="set-note"><strong>За что отвечает:</strong> насколько тщательно программа повторяет работу настоящего чипа Switch. <strong>Что ставить:</strong> <strong>Обычная (Normal)</strong> — оптимально по скорости. Переключайте на <em>Высокую (High)</em> только если в конкретной игре пропадают тени, вода, частицы или моргают модели.</div>
+              </div>
+              <div class="set-row">
+                <span class="set-name">Плавный показ кадров <code style="font-weight:400;">(Asynchronous presentation)</code></span>
+                <span class="set-val">Вкл (ON)</span>
+                <div class="set-note"><strong>За что отвечает:</strong> помогает показывать готовые кадры без лишних пауз при работе через Vulkan. <strong>Что ставить:</strong> <strong>Вкл</strong> — движение в игре ощущается ровнее.</div>
+              </div>
+              <div class="set-row">
+                <span class="set-name">Фоновая подготовка эффектов <code style="font-weight:400;">(Asynchronous shader building)</code></span>
+                <span class="set-val">Вкл (ON)</span>
+                <div class="set-note"><strong>За что отвечает:</strong> собирает новые спецэффекты в фоне, чтобы игра не замирала на секунду при первом взрыве или заклинании. <strong>Что ставить:</strong> <strong>Вкл</strong>. Побочный эффект — какой-то новый эффект может на долю секунды появиться не сразу, зато нет резких пауз.</div>
+              </div>
+              <div class="set-row">
+                <span class="set-name">Аккуратное обновление памяти <code style="font-weight:400;">(Use reactive flushing)</code></span>
+                <span class="set-val">Вкл (ON)</span>
+                <div class="set-note"><strong>За что отвечает:</strong> вовремя обновляет сложные текстуры, карты и отражения. <strong>Что ставить:</strong> <strong>Вкл</strong> — спасает от невидимых предметов и битых отражений. В очень тяжёлой игре при нехватке скорости можно проверить с <em>Выкл</em>.</div>
+              </div>
+              <div class="set-row">
+                <span class="set-name">Постоянные максимальные частоты <code style="font-weight:400;">(Force maximum clocks)</code></span>
+                <span class="set-val blue">Выкл (OFF)</span>
+                <div class="set-note"><strong>За что отвечает:</strong> заставляет видеочип всё время работать на пределе. <strong>Что ставить:</strong> на Steam Deck держите <strong>Выкл</strong> — иначе вырастет нагрев, шум кулера и расход батареи. Частотами безопаснее управлять через PowerTools.</div>
+              </div>
+              <div class="set-row">
+                <span class="set-name">Чёткость текстур вдалеке <code style="font-weight:400;">(Anisotropic Filtering)</code></span>
+                <span class="set-val blue">По умолчанию / 4x</span>
+                <div class="set-note"><strong>За что отвечает:</strong> делает дорогу, траву и стены вдали менее размытыми. <strong>Что ставить:</strong> <em>По умолчанию</em> или <em>4x</em> (почти бесплатно по скорости). Выше <em>8x</em> на экране Steam Deck разницы практически не видно.</div>
+              </div>
             </div>
           </div>
 
+          <!-- Процессор и система -->
           <div class="eden-sub-pane">
             <div class="set-grid">
-              <div class="set-row"><span class="set-name">CPU Accuracy</span><span class="set-val">Auto</span><div class="set-note">Оптимальный баланс скорости и стабильности.</div></div>
-              <div class="set-row"><span class="set-name">Language / Region</span><span class="set-val blue">Russian / Europe</span><div class="set-note">Если в игре есть русский язык — включится автоматически.</div></div>
-              <div class="set-row"><span class="set-name">Memory Layout</span><span class="set-val blue">4GB DRAM (Default)</span><div class="set-note">8GB нужен только для тяжёлых модов (например, 4K-текстуры).</div></div>
-              <div class="set-row"><span class="set-name">Limit Speed Percent</span><span class="set-val">100%</span><div class="set-note">Держит нормальную скорость игры (включите Ctrl+U только для тестов).</div></div>
+              <div class="set-row">
+                <span class="set-name">Точность работы процессора <code style="font-weight:400;">(CPU Accuracy)</code></span>
+                <span class="set-val">Авто (Auto)</span>
+                <div class="set-note"><strong>За что отвечает:</strong> баланс между скоростью и точностью расчётов игры. <strong>Что ставить:</strong> почти всегда <strong>Авто</strong>. Если игра вылетает в одном и том же месте или зависает в меню — попробуйте <em>Точная (Accurate)</em>. Режим <em>Небезопасная (Unsafe)</em> стоит пробовать только ради прибавки кадров в тяжёлых играх, если они при этом не начинают вылетать.</div>
+              </div>
+              <div class="set-row">
+                <span class="set-name">Язык и регион системы <code style="font-weight:400;">(Language / Region)</code></span>
+                <span class="set-val blue">Russian / Europe</span>
+                <div class="set-note"><strong>За что отвечает:</strong> какой язык игра выберет при запуске. <strong>Что ставить:</strong> <strong>Russian / Europe</strong> — тогда все игры, в которые официально завезён русский, сразу откроются на русском. Если в конкретной игре нужен английский, это меняется отдельно в её свойствах.</div>
+              </div>
+              <div class="set-row">
+                <span class="set-name">Объём памяти приставки <code style="font-weight:400;">(Memory Layout)</code></span>
+                <span class="set-val blue">4 ГБ (по умолчанию)</span>
+                <div class="set-note"><strong>За что отвечает:</strong> сколько оперативной памяти видит сама игра. <strong>Что ставить:</strong> <strong>4 ГБ</strong> (как у обычного Switch). Переключайте на <em>8 ГБ</em> только если ставите крупные моды с тяжёлыми текстурами.</div>
+              </div>
+              <div class="set-row">
+                <span class="set-name">Многоядерный режим <code style="font-weight:400;">(Multicore CPU)</code></span>
+                <span class="set-val">Вкл (ON)</span>
+                <div class="set-note"><strong>За что отвечает:</strong> использует все 4 ядра Steam Deck вместо одного. <strong>Что ставить:</strong> всегда <strong>Вкл</strong> — без этой галочки большинство игр будут идти в несколько раз медленнее.</div>
+              </div>
+              <div class="set-row">
+                <span class="set-name">Ограничение скорости игры <code style="font-weight:400;">(Limit Speed Percent)</code></span>
+                <span class="set-val">100%</span>
+                <div class="set-note"><strong>За что отвечает:</strong> чтобы игры не шли ускоренно (в 2 раза быстрее). <strong>Что ставить:</strong> всегда <strong>100%</strong>.</div>
+              </div>
             </div>
           </div>
 
+          <!-- Управление и звук -->
           <div class="eden-sub-pane">
             <div class="set-grid">
-              <div class="set-row"><span class="set-name">Connect Controller</span><span class="set-val">ON</span><div class="set-note">Подключает виртуальный геймпад к эмулятору.</div></div>
-              <div class="set-row"><span class="set-name">Input Device</span><span class="set-val blue">Steam Deck Controller</span><div class="set-note">Если кнопки не реагируют — перевыберите это устройство в списке.</div></div>
-              <div class="set-row"><span class="set-name">Controller Type</span><span class="set-val blue">Pro Controller</span><div class="set-note">Самый удобный и совместимый профиль для всех игр Mario и Metroid.</div></div>
-              <div class="set-row"><span class="set-name">Audio Output Engine</span><span class="set-val">Auto</span><div class="set-note">Если пропал звук — переключите на <code>cubeb</code> или <code>sdl2</code> и перезапустите.</div></div>
+              <div class="set-row">
+                <span class="set-name">Подключить геймпад <code style="font-weight:400;">(Connect Controller)</code></span>
+                <span class="set-val">Вкл (ON)</span>
+                <div class="set-note"><strong>За что отвечает:</strong> активирует первый контроллер для игрока 1. <strong>Что ставить:</strong> всегда <strong>Вкл</strong>. Для игры вдвоём включите второй слот (Player 2) и выберите внешний геймпад.</div>
+              </div>
+              <div class="set-row">
+                <span class="set-name">Устройство ввода <code style="font-weight:400;">(Input Device)</code></span>
+                <span class="set-val blue">Steam Deck Controller</span>
+                <div class="set-note"><strong>За что отвечает:</strong> с каких именно кнопок и стиков считывать нажатия. <strong>Что ставить:</strong> <strong>Steam Deck Controller</strong>. Если после подключения внешнего джойстика перестали работать кнопки консоли — просто заново выберите здесь Steam Deck.</div>
+              </div>
+              <div class="set-row">
+                <span class="set-name">Тип контроллера <code style="font-weight:400;">(Controller Type)</code></span>
+                <span class="set-val blue">Pro Controller</span>
+                <div class="set-note"><strong>За что отвечает:</strong> как игра «видит» ваши кнопки. <strong>Что ставить:</strong> <strong>Pro Controller</strong> — удобнее всего для всех платформеров Mario и Metroid. На тип <em>Joy-Con</em> переключайте только если редкая игра прямо требует отдельные джойконы.</div>
+              </div>
+              <div class="set-row">
+                <span class="set-name">Вибрация и гироскоп <code style="font-weight:400;">(Vibration / Motion)</code></span>
+                <span class="set-val blue">По вкусу</span>
+                <div class="set-note"><strong>За что отвечает:</strong> отдача в руках и прицеливание наклоном консоли. <strong>Что ставить:</strong> если в игре не нужно наклонять приставку, гироскоп можно не трогать; вибрацию при желании можно ослабить, чтобы экономить заряд.</div>
+              </div>
+              <div class="set-row">
+                <span class="set-name">Движок и громкость звука <code style="font-weight:400;">(Output Engine / Volume)</code></span>
+                <span class="set-val">Auto • 100%</span>
+                <div class="set-note"><strong>За что отвечает:</strong> вывод звука игры. <strong>Что ставить:</strong> <strong>Auto</strong> и <strong>100%</strong>. Если звук пропал или начал потрескивать — попробуйте по очереди <em>cubeb</em> и <em>sdl2</em>, затем перезапустите игру.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="emu-helper" style="margin-top: 14px; margin-bottom: 0;">
+            <span><strong>Короткая шпаргалка — что крутить по ситуации:</strong></span>
+            <div style="font-size: 12.8px; color: var(--muted); width: 100%; line-height: 1.7;">
+              • <strong>Игра тормозит:</strong> включите режим <code>Handheld</code>, сглаживание <code>Нет</code>, масштаб <code>0.75x</code> и профиль PowerTools (<code>SMT OFF</code>).<br/>
+              • <strong>Пропадают тени / моргают текстуры:</strong> поднимите точность графики до <code>High</code> и включите <code>Use reactive flushing</code>.<br/>
+              • <strong>Хочу картинку чётче:</strong> включите фильтр <code>FSR</code>, в 2D-играх переключитесь на <code>Docked</code>.<br/>
+              • <strong>Нужно дольше от батареи:</strong> держите <code>Handheld</code>, <code>Force maximum clocks: OFF</code>, яркость экрана ниже и ограничение кадров под игру.
             </div>
           </div>
         </div>
