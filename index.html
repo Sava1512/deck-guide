@@ -91,6 +91,65 @@
     .deck-hero-art { display: flex; justify-content: center; }
     .deck-svg { width: 100%; max-width: 280px; filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.55)); animation: floatDeck 5s ease-in-out infinite; }
 
+    /* Top-level main tabs */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 560px) { .main-tabs { grid-template-columns: 1fr; } }
+    .main-tab-btn {
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 13px 16px; border-radius: 14px;
+      background: rgba(18, 24, 35, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      color: var(--muted); font-size: 14.5px; font-weight: 800;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .main-tab-btn:hover { color: var(--text); border-color: rgba(26, 159, 255, 0.4); }
+    .main-tab-btn.active {
+      background: linear-gradient(135deg, rgba(26, 159, 255, 0.22), rgba(0, 212, 170, 0.16));
+      border-color: var(--mint);
+      color: #fff;
+      box-shadow: 0 0 22px rgba(0, 212, 170, 0.16);
+    }
+    .main-pane { display: none; }
+    .main-pane.active { display: block; animation: fadeIn 0.25s ease both; }
+
+    /* Eden settings table */
+    .set-grid { display: grid; gap: 8px; margin-top: 10px; }
+    .set-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.065);
+      border-radius: 11px; padding: 10px 13px; font-size: 13.5px;
+    }
+    .set-name { font-weight: 700; color: var(--text); }
+    .set-note { font-size: 12px; color: var(--muted); width: 100%; margin-top: 2px; }
+    .set-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px; font-weight: 700; color: var(--mint);
+      background: rgba(0, 212, 170, 0.12);
+      border: 1px solid rgba(0, 212, 170, 0.26);
+      padding: 3px 9px; border-radius: 7px; white-space: nowrap;
+    }
+    .set-val.blue { color: #9cd4ff; background: rgba(26, 159, 255, 0.14); border-color: rgba(26, 159, 255, 0.28); }
+    .path-list { display: grid; gap: 8px; margin-top: 10px; }
+    .path-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: rgba(10, 14, 22, 0.72); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px; padding: 10px 13px; font-size: 13px;
+    }
+    .eden-subtabs { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 12px; }
+    .eden-sub-btn {
+      border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.04);
+      color: var(--muted); font-size: 12.5px; font-weight: 700; padding: 7px 12px; border-radius: 9px; cursor: pointer;
+    }
+    .eden-sub-btn.active { background: rgba(26, 159, 255, 0.2); border-color: var(--accent); color: #fff; }
+    .eden-sub-pane { display: none; }
+    .eden-sub-pane.active { display: block; animation: fadeIn 0.2s ease both; }
+
     /* Sticky nav */
     .sticky-nav {
       position: sticky; top: 10px; z-index: 50;
@@ -452,6 +511,19 @@
       </div>
     </header>
 
+    <!-- Главные вкладки сайта -->
+    <div class="main-tabs" role="tablist">
+      <button class="main-tab-btn active" id="mtTuning" onclick="switchMainTab('tuning')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Разгон и оптимизация
+      </button>
+      <button class="main-tab-btn" id="mtEden" onclick="switchMainTab('eden')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M8 12h.01M16 10v4M14 12h4"/></svg>
+        Подробный гайд по Eden
+      </button>
+    </div>
+
+    <div class="main-pane active" id="paneTuning">
     <!-- Sticky Navigation (5 clear anchors) -->
     <nav class="sticky-nav" id="stickyNav">
       <a href="#overview" class="active">1. Обзор и игры</a>
@@ -832,6 +904,118 @@
       </div>
     </section>
 
+    </div><!-- /paneTuning -->
+
+    <!-- ==================== ВКЛАДКА 2: ПОДРОБНЫЙ ГАЙД ПО EDEN ==================== -->
+    <div class="main-pane" id="paneEden">
+      <section class="section" style="margin-top: 4px;">
+        <div class="section-title"><span class="num">E</span> Подробная инструкция по Eden v0.2.1 (Switch)</div>
+
+        <!-- Где что лежит -->
+        <div class="card">
+          <div class="subhead">1. Где что лежит на Steam Deck (Desktop Mode)</div>
+          <p style="font-size: 13px; color: var(--muted);">Нажмите «Копировать», чтобы вставить путь в адресную строку проводника <strong>Dolphin</strong>:</p>
+          <div class="path-list">
+            <div class="path-item"><span><strong>Эмулятор Eden</strong><br/><code>~/Applications/Eden.AppImage</code></span><button class="copy-btn" onclick="copyText('~/Applications/Eden.AppImage', this)">Копировать</button></div>
+            <div class="path-item"><span><strong>Игры Switch (.nsp / .xci)</strong><br/><code>~/Games/Switch</code></span><button class="copy-btn" onclick="copyText('~/Games/Switch', this)">Копировать</button></div>
+            <div class="path-item"><span><strong>Ключи (prod.keys / title.keys)</strong><br/><code>~/.local/share/eden/keys</code></span><button class="copy-btn" onclick="copyText('~/.local/share/eden/keys', this)">Копировать</button></div>
+            <div class="path-item"><span><strong>Прошивка Switch (NAND)</strong><br/><code>~/.local/share/eden/nand/system/Contents/registered</code></span><button class="copy-btn" onclick="copyText('~/.local/share/eden/nand/system/Contents/registered', this)">Копировать</button></div>
+            <div class="path-item"><span><strong>Сохранения игр (Save Data)</strong><br/><code>~/.local/share/eden/nand/user/save</code></span><button class="copy-btn" onclick="copyText('~/.local/share/eden/nand/user/save', this)">Копировать</button></div>
+            <div class="path-item"><span><strong>Конфиг и логи ошибок</strong><br/><code>~/.config/eden/qt-config.ini</code> • <code>~/.local/share/eden/log</code></span><button class="copy-btn" onclick="copyText('~/.local/share/eden/log', this)">Копировать</button></div>
+          </div>
+        </div>
+
+        <!-- Оптимальные настройки Eden -->
+        <div class="card">
+          <div class="subhead">2. Оптимальные настройки Eden (Emulation → Configure)</div>
+          <div class="eden-subtabs">
+            <button class="eden-sub-btn active" onclick="openEdenSub(0, this)">Graphics</button>
+            <button class="eden-sub-btn" onclick="openEdenSub(1, this)">Adv. Graphics</button>
+            <button class="eden-sub-btn" onclick="openEdenSub(2, this)">CPU &amp; System</button>
+            <button class="eden-sub-btn" onclick="openEdenSub(3, this)">Controls &amp; Audio</button>
+          </div>
+
+          <div class="eden-sub-pane active">
+            <div class="set-grid">
+              <div class="set-row"><span class="set-name">API</span><span class="set-val">Vulkan</span><div class="set-note">Обязательно для Steam Deck (OpenGL работает заметно медленнее).</div></div>
+              <div class="set-row"><span class="set-name">Use disk pipeline cache</span><span class="set-val">ON</span><div class="set-note">Сохраняет скомпилированные шейдеры, чтобы игра не фризила повторно.</div></div>
+              <div class="set-row"><span class="set-name">Use asynchronous GPU emulation</span><span class="set-val">ON</span><div class="set-note">Заметный прирост FPS на портативном железе.</div></div>
+              <div class="set-row"><span class="set-name">Accelerate ASTC texture decoding</span><span class="set-val">ON</span><div class="set-note">Ускоряет загрузку текстур в Mario Wonder и Zelda.</div></div>
+              <div class="set-row"><span class="set-name">Resolution</span><span class="set-val blue">1x (720p / 1080p)</span><div class="set-note">Для экрана Steam Deck (1280×800) выше 1x ставить не нужно.</div></div>
+              <div class="set-row"><span class="set-name">Window Adapting Filter</span><span class="set-val blue">Bilinear / FSR</span><div class="set-note">FSR добавляет резкости в Handheld-режиме.</div></div>
+              <div class="set-row"><span class="set-name">Anti-Aliasing</span><span class="set-val blue">None / FXAA</span><div class="set-note">SMAA может слегка съесть FPS без сильной разницы на 7" экране.</div></div>
+              <div class="set-row"><span class="set-name">Mode (в нижней панели)</span><span class="set-val blue">Handheld</span><div class="set-note">В Handheld меньше нагрузка (720p); Docked (1080p) ставьте для ТВ или 2D-игр.</div></div>
+            </div>
+          </div>
+
+          <div class="eden-sub-pane">
+            <div class="set-grid">
+              <div class="set-row"><span class="set-name">Accuracy Level</span><span class="set-val">Normal</span><div class="set-note">Ставьте High только если в конкретной игре мерцают текстуры или тени.</div></div>
+              <div class="set-row"><span class="set-name">Enable asynchronous presentation</span><span class="set-val">ON</span><div class="set-note">Делает фреймтайм плавнее в Vulkan.</div></div>
+              <div class="set-row"><span class="set-name">Use asynchronous shader building</span><span class="set-val">ON</span><div class="set-note">Убирает резкие подвисания при появлении новых эффектов.</div></div>
+              <div class="set-row"><span class="set-name">Force maximum clocks</span><span class="set-val blue">OFF</span><div class="set-note">На Steam Deck лучше держать OFF, частотами управляет PowerTools.</div></div>
+              <div class="set-row"><span class="set-name">Use reactive flushing</span><span class="set-val">ON</span><div class="set-note">Помогает избежать графических артефактов в 3D-играх.</div></div>
+            </div>
+          </div>
+
+          <div class="eden-sub-pane">
+            <div class="set-grid">
+              <div class="set-row"><span class="set-name">CPU Accuracy</span><span class="set-val">Auto</span><div class="set-note">Оптимальный баланс скорости и стабильности.</div></div>
+              <div class="set-row"><span class="set-name">Language / Region</span><span class="set-val blue">Russian / Europe</span><div class="set-note">Если в игре есть русский язык — включится автоматически.</div></div>
+              <div class="set-row"><span class="set-name">Memory Layout</span><span class="set-val blue">4GB DRAM (Default)</span><div class="set-note">8GB нужен только для тяжёлых модов (например, 4K-текстуры).</div></div>
+              <div class="set-row"><span class="set-name">Limit Speed Percent</span><span class="set-val">100%</span><div class="set-note">Держит нормальную скорость игры (включите Ctrl+U только для тестов).</div></div>
+            </div>
+          </div>
+
+          <div class="eden-sub-pane">
+            <div class="set-grid">
+              <div class="set-row"><span class="set-name">Connect Controller</span><span class="set-val">ON</span><div class="set-note">Подключает виртуальный геймпад к эмулятору.</div></div>
+              <div class="set-row"><span class="set-name">Input Device</span><span class="set-val blue">Steam Deck Controller</span><div class="set-note">Если кнопки не реагируют — перевыберите это устройство в списке.</div></div>
+              <div class="set-row"><span class="set-name">Controller Type</span><span class="set-val blue">Pro Controller</span><div class="set-note">Самый удобный и совместимый профиль для всех игр Mario и Metroid.</div></div>
+              <div class="set-row"><span class="set-name">Audio Output Engine</span><span class="set-val">Auto</span><div class="set-note">Если пропал звук — переключите на <code>cubeb</code> или <code>sdl2</code> и перезапустите.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Установка игр, апдейтов, модов, бэкап -->
+        <div class="card">
+          <div class="subhead">3. Как ставить игры, обновления, DLC, моды и делать бэкап сейвов</div>
+          <ul class="steps">
+            <li><span class="step-badge">1</span><div><strong>Добавить новую игру:</strong> положите <code>.nsp</code> или <code>.xci</code> (не <code>.nsz</code>!) в <code>~/Games/Switch</code> → в Eden она появится сама (либо <code>F5</code> / <code>Add New Game Directory</code>).</div></li>
+            <li><span class="step-badge">2</span><div><strong>Поставить Update или DLC (<code>.nsp</code>):</strong> меню <code>File → Install Files to NAND</code> → выберите файлы апдейта/DLC → нажмите <code>Install</code>. Проверить версию можно в списке игр в колонке <code>Add-ons</code>.</div></li>
+            <li><span class="step-badge">3</span><div><strong>Настройки только под 1 игру (Per-Game):</strong> нажмите <strong>ПКМ по игре → <code>Properties</code></strong>. Любые настройки графики/CPU здесь не затрагивают остальные игры.</div></li>
+            <li><span class="step-badge">4</span><div><strong>Бэкап сохранений (Save Data):</strong> <strong>ПКМ по игре → <code>Open Save Data Location</code></strong> — просто скопируйте содержимое папки на ПК или флешку.</div></li>
+            <li><span class="step-badge">5</span><div><strong>Моды / патчи 60 FPS / русификаторы:</strong> <strong>ПКМ по игре → <code>Open Mod Data Location</code></strong> → положите папку мода внутрь → в <code>Properties → Add-Ons</code> убедитесь, что галочка включена.</div></li>
+            <li><span class="step-badge">6</span><div><strong>Обновление ключей и прошивки (для новых релизов):</strong> скопируйте свежие <code>prod.keys</code>/<code>title.keys</code> в <code>~/.local/share/eden/keys</code>, а прошивку установите через <code>Tools → Install Firmware</code>.</div></li>
+          </ul>
+        </div>
+
+        <!-- Частые проблемы в Eden -->
+        <div class="card">
+          <div class="subhead">4. Быстрое решение проблем в Eden</div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)"><span>Игра не появляется в списке Eden</span><span class="arrow">▼</span></button>
+            <div class="faq-a">1) Проверьте расширение файла: должно быть <code>.nsp</code> или <code>.xci</code> (<code>.nsz</code> эмулятор не видит!).<br/>2) Убедитесь, что файл лежит в <code>~/Games/Switch</code>.<br/>3) Нажмите <code>F5</code> или перезапустите Eden.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)"><span>Игра вылетает при загрузке или чёрный экран</span><span class="arrow">▼</span></button>
+            <div class="faq-a">1) Почистите кеш: <strong>ПКМ по игре → <code>Remove → Remove Shader Cache</code></strong>.<br/>2) Попробуйте отключить установленные моды/апдейт в <code>Properties → Add-Ons</code>.<br/>3) Запустите игру в запасном <strong>Ryubing 1.4.0</strong>.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)"><span>Ошибка «Derivation Components / Missing Keys»</span><span class="arrow">▼</span></button>
+            <div class="faq-a">Нужны более свежие <code>prod.keys</code> и прошивка. Положите <code>prod.keys</code>/<code>title.keys</code> в <code>~/.local/share/eden/keys</code> и перезапустите эмулятор.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)"><span>Игра запускается на английском вместо русского</span><span class="arrow">▼</span></button>
+            <div class="faq-a">Откройте <code>Emulation → Configure → System → Language</code> и выберите <code>Russian</code> (или в <code>Properties → System</code> для конкретной игры).</div>
+          </div>
+          <div class="warn-box">
+            <strong>Подсказка:</strong> если игра в Eden всё равно ведёт себя нестабильно — в 90% случаев она идеально пойдёт в запасном <strong>Ryubing 1.4.0</strong> (ярлык на рабочем столе).
+          </div>
+        </div>
+      </section>
+    </div><!-- /paneEden -->
+
     <footer class="footer">
       Steam Deck • Настройка эмуляции Switch (Eden + Ryubing) и безопасная оптимизация производительности
     </footer>
@@ -966,6 +1150,22 @@
       nxt.disabled = wizIdx === 4; nxt.textContent = wizIdx === 4 ? 'Готово ✓' : 'Далее →';
     }
     function stepWiz(d) { setWiz(wizIdx + d); }
+
+    function switchMainTab(which) {
+      const isEden = which === 'eden';
+      document.getElementById('mtTuning').classList.toggle('active', !isEden);
+      document.getElementById('mtEden').classList.toggle('active', isEden);
+      document.getElementById('paneTuning').classList.toggle('active', !isEden);
+      document.getElementById('paneEden').classList.toggle('active', isEden);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openEdenSub(idx, btn) {
+      document.querySelectorAll('.eden-sub-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.eden-sub-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.eden-sub-pane')[idx].classList.add('active');
+    }
 
     function toggleFaq(btn) { btn.parentElement.classList.toggle('open'); }
 
