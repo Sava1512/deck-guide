@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam Deck — Памятка: Безопасный разгон и Nintendo Switch</title>
+  <style>
+    :root {
+      --bg: #080b10;
+      --card: rgba(19, 25, 36, 0.80);
+      --card-border: rgba(255, 255, 255, 0.085);
+      --text: #eaf0fa;
+      --muted: #93a2ba;
+      --accent: #1a9fff;
+      --mint: #00d4aa;
+      --warn: #ff7b54;
+      --purple: #9b7bff;
+      --gold: #f5b841;
+      --glow-blue: 0 0 36px rgba(26, 159, 255, 0.22);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(26, 159, 255, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 16%, rgba(0, 212, 170, 0.13), transparent 34%),
+        radial-gradient(circle at 50% 88%, rgba(155, 123, 255, 0.10), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .scroll-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 100;
+      background: linear-gradient(90deg, var(--accent), var(--mint), var(--purple));
+      box-shadow: 0 0 12px rgba(0, 212, 170, 0.7);
+      transition: width 0.08s linear;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 24px 18px 72px; }
+
+    .reveal {
+      opacity: 0; transform: translateY(16px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, rgba(26, 159, 255, 0.14), rgba(0, 212, 170, 0.07) 55%, rgba(155, 123, 255, 0.09));
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 26px;
+      padding: 32px 28px;
+      margin-bottom: 16px;
+      box-shadow: var(--glow-blue);
+      overflow: hidden;
+      display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 24px; align-items: center;
+      animation: fadeUp 0.6s ease-out both;
+    }
+    @media (max-width: 760px) { .hero { grid-template-columns: 1fr; padding: 24px 20px; } }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.035) 50%, transparent 70%);
+      transform: translateX(-100%); animation: shimmer 7s ease-in-out infinite; pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+      color: var(--mint); background: rgba(0, 212, 170, 0.11);
+      border: 1px solid rgba(0, 212, 170, 0.32);
+      padding: 6px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); animation: pulse 2s infinite; }
+
+    h1 {
+      font-size: clamp(25px, 4vw, 36px); font-weight: 850; letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 10px;
+      background: linear-gradient(135deg, #ffffff 30%, #9fd7ff 70%, #7ff5db 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero p { color: var(--muted); font-size: 14.5px; max-width: 550px; }
+    .deck-hero-art { display: flex; justify-content: center; }
+    .deck-svg { width: 100%; max-width: 280px; filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.55)); animation: floatDeck 5s ease-in-out infinite; }
+
+    /* Sticky nav */
+    .sticky-nav {
+      position: sticky; top: 10px; z-index: 50;
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 7px; margin-bottom: 24px;
+      background: rgba(12, 16, 24, 0.85); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .sticky-nav a {
+      text-decoration: none; color: var(--muted); font-size: 12.5px; font-weight: 700;
+      padding: 7px 13px; border-radius: 10px; transition: all 0.2s; white-space: nowrap;
+    }
+    .sticky-nav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+    .sticky-nav a.active { color: #071018; background: linear-gradient(135deg, var(--accent), var(--mint)); box-shadow: 0 0 16px rgba(0, 212, 170, 0.3); }
+
+    /* Sections & Cards */
+    .section { margin-top: 28px; scroll-margin-top: 76px; }
+    .section-title { display: flex; align-items: center; gap: 11px; font-size: 20px; font-weight: 800; letter-spacing: -0.015em; margin-bottom: 14px; }
+    .section-title span.num {
+      display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px;
+      background: rgba(26, 159, 255, 0.16); border: 1px solid rgba(26, 159, 255, 0.32);
+      color: var(--accent); font-size: 14px; font-weight: 800;
+    }
+    .card {
+      background: var(--card); backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border); border-radius: var(--radius);
+      padding: 22px; transition: border-color 0.25s;
+    }
+    .card + .card { margin-top: 14px; }
+    .subhead { font-size: 15.5px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+
+    /* Installed + Games */
+    .installed-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 10px; }
+    .installed-item {
+      background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px; padding: 12px 14px; display: flex; gap: 11px; align-items: flex-start;
+    }
+    .ico-box {
+      flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+      background: rgba(26, 159, 255, 0.14); border: 1px solid rgba(26, 159, 255, 0.25); color: var(--accent);
+    }
+    .ico-box.mint { background: rgba(0, 212, 170, 0.13); border-color: rgba(0, 212, 170, 0.28); color: var(--mint); }
+    .ico-box.purple { background: rgba(155, 123, 255, 0.14); border-color: rgba(155, 123, 255, 0.28); color: var(--purple); }
+    .ico-box.gold { background: rgba(245, 184, 65, 0.13); border-color: rgba(245, 184, 65, 0.28); color: var(--gold); }
+    .installed-item .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.055em; color: var(--muted); margin-bottom: 2px; }
+    .installed-item .val { font-size: 13.5px; font-weight: 700; }
+
+    .games-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+    @media (max-width: 700px) { .games-grid { grid-template-columns: 1fr; } }
+    .game-card {
+      border-radius: 16px; padding: 15px; border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .game-card:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, 0.26); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45); }
+    .game-card.g-mario-u { background: linear-gradient(145deg, rgba(235, 64, 52, 0.28), rgba(20, 26, 38, 0.92) 70%); }
+    .game-card.g-wonder { background: linear-gradient(145deg, rgba(245, 184, 65, 0.25), rgba(155, 123, 255, 0.18) 45%, rgba(20, 26, 38, 0.94) 85%); }
+    .game-card.g-metroid { background: linear-gradient(145deg, rgba(0, 212, 170, 0.22), rgba(26, 159, 255, 0.16) 45%, rgba(16, 20, 30, 0.95) 85%); }
+    .game-title { font-weight: 800; font-size: 14.5px; margin-bottom: 5px; }
+    .game-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); }
+    .chip.mint { background: rgba(0, 212, 170, 0.18); color: var(--mint); }
+    .chip.accent { background: rgba(26, 159, 255, 0.2); color: #9cd4ff; }
+
+    /* Keycap shortcuts */
+    .keys-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .key-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 13px; padding: 12px 13px; }
+    .key-combo { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 5px; }
+    kbd {
+      display: inline-block; font-family: inherit; font-size: 11.5px; font-weight: 800; color: #f4f8ff;
+      background: linear-gradient(180deg, #273144, #1a2230);
+      border: 1px solid rgba(255, 255, 255, 0.18); border-bottom: 3px solid rgba(0, 0, 0, 0.55);
+      border-radius: 7px; padding: 3px 8px;
+    }
+    .key-desc { font-size: 12.5px; color: var(--muted); }
+
+    /* Comparison + TDP slider */
+    .mode-switch {
+      display: inline-flex; flex-wrap: wrap; background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 12px; padding: 4px; gap: 4px; margin-bottom: 16px;
+    }
+    .mode-btn {
+      border: none; background: transparent; color: var(--muted); font-size: 13px; font-weight: 700;
+      padding: 8px 14px; border-radius: 9px; cursor: pointer; transition: all 0.25s;
+    }
+    .mode-btn.active-safe { background: rgba(0, 212, 170, 0.2); color: var(--mint); box-shadow: 0 0 16px rgba(0, 212, 170, 0.18); }
+    .mode-btn.active-danger { background: rgba(255, 123, 84, 0.2); color: var(--warn); box-shadow: 0 0 16px rgba(255, 123, 84, 0.18); }
+
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .metric-box { background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 13px; padding: 13px; }
+    .metric-label { font-size: 12px; color: var(--muted); margin-bottom: 7px; display: flex; justify-content: space-between; gap: 6px; }
+    .metric-val { font-weight: 700; color: var(--text); text-align: right; }
+    .bar-track { height: 7px; background: rgba(255, 255, 255, 0.07); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s; }
+    .compare-note {
+      font-size: 13.5px; color: var(--muted); padding: 11px 14px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03); border-left: 3px solid var(--mint);
+    }
+
+    .slider-panel { margin-top: 14px; padding: 15px; border-radius: 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.07); }
+    .slider-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13.5px; font-weight: 700; }
+    .range-styled { width: 100%; appearance: none; height: 7px; border-radius: 999px; background: linear-gradient(90deg, var(--mint), var(--accent), var(--warn)); outline: none; cursor: pointer; }
+    .range-styled::-webkit-slider-thumb {
+      appearance: none; width: 20px; height: 20px; border-radius: 50%;
+      background: #fff; border: 3px solid var(--accent); box-shadow: 0 0 12px rgba(26, 159, 255, 0.6); cursor: pointer;
+    }
+    .live-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    @media (max-width: 560px) { .live-stats { grid-template-columns: 1fr; } }
+    .stat-pill { background: rgba(10, 14, 22, 0.65); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 12px; padding: 10px; text-align: center; }
+    .stat-pill .s-lbl { font-size: 11.5px; color: var(--muted); margin-bottom: 2px; }
+    .stat-pill .s-now { font-size: 17px; font-weight: 800; color: var(--mint); }
+    .stat-pill .s-old { font-size: 11.5px; color: #7e8ea8; text-decoration: line-through; margin-left: 5px; font-weight: 600; }
+
+    /* Tabs (BIOS / PowerTools / Swap) */
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 640px) { .tabs { grid-template-columns: 1fr; } }
+    .tab-btn {
+      text-align: left; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px; padding: 13px 14px; color: var(--text); cursor: pointer; transition: all 0.25s;
+    }
+    .tab-btn:hover { background: rgba(255, 255, 255, 0.07); transform: translateY(-2px); }
+    .tab-btn.active { background: rgba(26, 159, 255, 0.14); border-color: rgba(26, 159, 255, 0.55); box-shadow: 0 0 20px rgba(26, 159, 255, 0.14); }
+    .tab-btn .t-title { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
+    .tab-btn .t-sub { font-size: 12px; color: var(--muted); }
+    .tab-panel { display: none; animation: fadeIn 0.3s ease both; }
+    .tab-panel.active { display: block; }
+
+    /* BIOS Simulator */
+    .bios-window {
+      background: #0b111b; border: 2px solid #2b3a55; border-radius: 15px; overflow: hidden; margin: 12px 0;
+      box-shadow: inset 0 0 40px rgba(26, 159, 255, 0.06);
+    }
+    .bios-bar {
+      background: linear-gradient(90deg, #1b2a44, #142033); padding: 8px 14px;
+      display: flex; justify-content: space-between; font-family: ui-monospace, monospace; font-size: 12px; color: #a9c7f0;
+      border-bottom: 1px solid #2b3a55;
+    }
+    .bios-body { padding: 14px; display: grid; gap: 11px; }
+    .bios-btns { display: flex; flex-wrap: wrap; gap: 7px; }
+    .uv-btn {
+      font-family: ui-monospace, monospace; font-size: 12.5px; font-weight: 700;
+      border: 1px solid #324668; background: #121c2c; color: #b7cae6;
+      padding: 7px 12px; border-radius: 9px; cursor: pointer; transition: all 0.2s;
+    }
+    .uv-btn:hover { border-color: var(--accent); color: #fff; }
+    .uv-btn.active { background: rgba(0, 212, 170, 0.2); border-color: var(--mint); color: var(--mint); }
+    .uv-btn.active-warn { background: rgba(245, 184, 65, 0.18); border-color: var(--gold); color: var(--gold); }
+    .bios-rows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-family: ui-monospace, monospace; }
+    @media (max-width: 560px) { .bios-rows { grid-template-columns: 1fr; } }
+    .bios-cell {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 9px; padding: 9px 11px; display: flex; justify-content: space-between; font-size: 12.5px;
+    }
+    .bios-cell b { color: var(--mint); }
+    .bios-status { font-size: 13px; padding: 10px 12px; border-radius: 10px; background: rgba(0, 212, 170, 0.08); border: 1px solid rgba(0, 212, 170, 0.25); color: #d6fff4; }
+
+    /* PowerTools */
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+    .preset-chip {
+      border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.04);
+      color: var(--text); padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .preset-chip.active { background: rgba(0, 212, 170, 0.18); border-color: var(--mint); color: var(--mint); }
+    .pt-ui { background: #0b1019; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; padding: 15px; display: grid; gap: 11px; }
+    .pt-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 9px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 13.5px; }
+    .pt-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .pt-right { display: flex; align-items: center; gap: 9px; }
+    .pt-pill { font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 8px; background: rgba(26, 159, 255, 0.16); color: #8fd0ff; }
+    .pt-toggle { width: 36px; height: 20px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); position: relative; transition: background 0.25s; }
+    .pt-toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform 0.25s; }
+    .pt-toggle.on { background: var(--mint); }
+    .pt-toggle.on::after { transform: translateX(16px); }
+    .gpu-track { width: 80px; height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+    .gpu-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--mint)); border-radius: 999px; transition: width 0.4s; }
+
+    /* Steps & code */
+    .steps { list-style: none; display: grid; gap: 9px; margin-top: 12px; }
+    .steps li {
+      display: flex; gap: 11px; align-items: flex-start;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 11px 13px; border-radius: 12px; font-size: 13.5px;
+    }
+    .step-badge {
+      flex: 0 0 auto; width: 23px; height: 23px; border-radius: 7px;
+      background: rgba(26, 159, 255, 0.2); color: var(--accent); font-weight: 800; font-size: 12px;
+      display: grid; place-items: center; margin-top: 1px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px;
+      background: rgba(255, 255, 255, 0.08); padding: 2px 6px; border-radius: 6px; color: #bfe2ff;
+    }
+    .copy-btn {
+      border: 1px solid rgba(26, 159, 255, 0.35); background: rgba(26, 159, 255, 0.12); color: #8fd0ff;
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; cursor: pointer; margin-left: 6px; transition: all 0.2s;
+    }
+    .copy-btn:hover { background: rgba(26, 159, 255, 0.28); color: #fff; }
+    .copy-btn.copied { background: rgba(0, 212, 170, 0.22); border-color: var(--mint); color: var(--mint); }
+
+    /* Emulators + DIY Wizard */
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .emu-card { background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 15px; padding: 16px; }
+    .emu-card h3 { font-size: 16px; margin-bottom: 5px; display: flex; align-items: center; justify-content: space-between; }
+    .tag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(0, 212, 170, 0.16); color: var(--mint); }
+    .tag.alt { background: rgba(155, 123, 255, 0.18); color: #cfc2ff; }
+
+    .emu-helper {
+      padding: 12px 14px; border-radius: 12px; background: rgba(26, 159, 255, 0.07);
+      border: 1px solid rgba(26, 159, 255, 0.22);
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-size: 13px; margin-bottom: 14px;
+    }
+    .emu-ans { color: var(--mint); font-weight: 700; width: 100%; }
+
+    .wiz-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 700px) { .wiz-steps { grid-template-columns: repeat(2, 1fr); } }
+    .wiz-step-btn {
+      background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px; padding: 9px 8px; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; transition: all 0.2s;
+    }
+    .wiz-step-btn b { display: block; font-size: 15px; color: var(--text); margin-bottom: 1px; }
+    .wiz-step-btn.active { background: linear-gradient(135deg, rgba(26, 159, 255, 0.22), rgba(0, 212, 170, 0.14)); border-color: var(--mint); color: var(--mint); }
+    .wiz-step-btn.active b { color: #fff; }
+    .wiz-prog { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-bottom: 12px; }
+    .wiz-prog-fill { height: 100%; width: 20%; background: linear-gradient(90deg, var(--accent), var(--mint)); transition: width 0.35s; }
+    .wiz-panel { display: none; background: rgba(10, 14, 22, 0.7); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 15px; padding: 16px; animation: fadeIn 0.3s ease both; }
+    .wiz-panel.active { display: block; }
+    .wiz-panel h3 { font-size: 16px; margin-bottom: 5px; color: #fff; }
+    .wiz-mock {
+      margin: 10px 0; padding: 11px 13px; border-radius: 11px; background: #0d1420;
+      border: 1px dashed rgba(26, 159, 255, 0.35); font-family: ui-monospace, monospace; font-size: 12.5px; color: #b9dcff; line-height: 1.75;
+    }
+    .wiz-mock .hl { color: var(--mint); font-weight: 700; }
+    .wiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 10px; }
+    .wiz-btn {
+      border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06);
+      color: var(--text); font-size: 13px; font-weight: 700; padding: 8px 15px; border-radius: 10px; cursor: pointer;
+    }
+    .wiz-btn.primary { background: linear-gradient(135deg, var(--accent), var(--mint)); border-color: transparent; color: #07111a; }
+    .wiz-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .warn-box {
+      margin-top: 12px; padding: 11px 14px; border-radius: 12px;
+      background: rgba(255, 123, 84, 0.08); border: 1px solid rgba(255, 123, 84, 0.32); font-size: 13px; color: #ffd9ce;
+    }
+
+    /* Diagnostic Report Builder */
+    .diag-box {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(26, 159, 255, 0.08), rgba(0, 212, 170, 0.05));
+      border: 1px solid rgba(26, 159, 255, 0.28);
+    }
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .diag-chk {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 11px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 12.5px; cursor: pointer; user-select: none;
+    }
+    .diag-chk input { accent-color: var(--mint); width: 15px; height: 15px; }
+    .diag-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 600px) { .diag-row { grid-template-columns: 1fr; } }
+    .diag-input, .diag-select, .diag-out {
+      width: 100%;
+      background: #0b111b;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .diag-input:focus, .diag-select:focus { border-color: var(--accent); }
+    .diag-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .diag-out {
+      margin-top: 10px;
+      min-height: 125px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: #cfe7ff;
+      resize: vertical;
+      display: none;
+    }
+
+    /* FAQ */
+    .faq-item { border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 13px; overflow: hidden; margin-bottom: 9px; background: rgba(255, 255, 255, 0.025); }
+    .faq-q {
+      width: 100%; text-align: left; background: transparent; border: none; color: var(--text);
+      font-size: 14px; font-weight: 700; padding: 13px 16px; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .faq-q span.arrow { transition: transform 0.25s; color: var(--muted); flex-shrink: 0; }
+    .faq-item.open .faq-q span.arrow { transform: rotate(180deg); color: var(--accent); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; padding: 0 16px; font-size: 13.5px; color: var(--muted); }
+    .faq-item.open .faq-a { max-height: 320px; padding: 0 16px 14px; }
+
+    .footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 34px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.07); opacity: 0.85; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(0, 212, 170, 0.7); } 70% { box-shadow: 0 0 0 8px rgba(0, 212, 170, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 212, 170, 0); } }
+    @keyframes floatDeck { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @keyframes shimmer { 0%, 60% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+  </style>
+</head>
+<body>
+  <div class="scroll-bar" id="scrollBar"></div>
+
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div>
+        <div class="badge"><span class="pulse-dot"></span> Steam Deck • Персональная памятка</div>
+        <h1>Безопасный разгон и Nintendo Switch</h1>
+        <p>
+          Структурированный гид: что уже установлено на Вашем Steam Deck, как работает безопасный андервольт,
+          как управлять профилями PowerTools, добавлять новые игры в <code>.nsp</code> и решать любые сбои.
+        </p>
+      </div>
+      <div class="deck-hero-art" aria-hidden="true">
+        <svg class="deck-svg" viewBox="0 0 320 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bodyG" x1="0" y1="0" x2="320" y2="155" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#222b3d"/><stop offset="100%" stop-color="#111622"/></linearGradient>
+            <linearGradient id="scrG" x1="66" y1="22" x2="254" y2="132" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0e2a47"/><stop offset="55%" stop-color="#0b1f33"/><stop offset="100%" stop-color="#0c342e"/></linearGradient>
+          </defs>
+          <rect x="6" y="14" width="308" height="126" rx="28" fill="url(#bodyG)" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+          <rect x="62" y="22" width="196" height="110" rx="10" fill="#070a0f" stroke="rgba(26,159,255,0.35)" stroke-width="1.5"/>
+          <rect x="68" y="28" width="184" height="98" rx="6" fill="url(#scrG)"/>
+          <text x="160" y="54" text-anchor="middle" fill="#00d4aa" font-family="ui-monospace,monospace" font-size="9" font-weight="700">SWITCH + TUNED</text>
+          <text x="160" y="76" text-anchor="middle" fill="#eaf0fa" font-family="system-ui,sans-serif" font-size="18" font-weight="800">-20 mV</text>
+          <text x="160" y="94" text-anchor="middle" fill="#93a2ba" font-family="ui-monospace,monospace" font-size="8.5">CPU • GPU • SOC</text>
+          <rect x="98" y="106" width="124" height="7" rx="3.5" fill="rgba(255,255,255,0.1)"/>
+          <rect x="98" y="106" width="106" height="7" rx="3.5" fill="#00d4aa"/>
+          <circle cx="36" cy="48" r="13" fill="#0f141e" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/><circle cx="36" cy="48" r="7" fill="#1e2738"/>
+          <rect x="26" y="74" width="20" height="20" rx="4" fill="#151b26" stroke="rgba(255,255,255,0.1)"/><path d="M36 78v12M30 84h12" stroke="#6f7f99" stroke-width="3" stroke-linecap="round"/>
+          <rect x="26" y="102" width="20" height="20" rx="4" fill="#0c1018" stroke="rgba(255,255,255,0.12)"/>
+          <circle cx="284" cy="48" r="13" fill="#0f141e" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/><circle cx="284" cy="48" r="7" fill="#1e2738"/>
+          <circle cx="284" cy="76" r="3.5" fill="#1a9fff"/><circle cx="284" cy="90" r="3.5" fill="#00d4aa"/><circle cx="277" cy="83" r="3.5" fill="#f5b841"/><circle cx="291" cy="83" r="3.5" fill="#ff7b54"/>
+          <rect x="274" y="102" width="20" height="20" rx="4" fill="#0c1018" stroke="rgba(255,255,255,0.12)"/>
+        </svg>
+      </div>
+    </header>
+
+    <!-- Sticky Navigation (5 clear anchors) -->
+    <nav class="sticky-nav" id="stickyNav">
+      <a href="#overview" class="active">1. Обзор и игры</a>
+      <a href="#shortcuts">2. Кнопки</a>
+      <a href="#tuning">3. Разгон и PowerTools</a>
+      <a href="#switch">4. Настройка и .nsp</a>
+      <a href="#faq">5. Аварийка / FAQ</a>
+    </nav>
+
+    <!-- 1. Обзор и игры -->
+    <section id="overview" class="section reveal">
+      <div class="section-title"><span class="num">1</span> Что уже установлено на Вашем Steam Deck</div>
+      <div class="card">
+        <div class="installed-grid">
+          <div class="installed-item">
+            <div class="ico-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M8 12h.01M16 10v4M14 12h4"/></svg></div>
+            <div><div class="lbl">Эмуляторы Switch</div><div class="val">Eden v0.2.1 + Ryubing 1.4.0</div></div>
+          </div>
+          <div class="installed-item">
+            <div class="ico-box mint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div>
+            <div><div class="lbl">Ключи и прошивка</div><div class="val">Keys &amp; Firmware 23.0.0</div></div>
+          </div>
+          <div class="installed-item">
+            <div class="ico-box purple"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+            <div><div class="lbl">Оптимизация</div><div class="val">BIOS -20 mV, PowerTools, Swap</div></div>
+          </div>
+          <div class="installed-item">
+            <div class="ico-box gold"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+            <div><div class="lbl">Формат игр</div><div class="val">.nsp с апдейтами</div></div>
+          </div>
+        </div>
+
+        <div class="games-grid">
+          <div class="game-card g-mario-u">
+            <div class="game-title">New Super Mario Bros. U Deluxe</div>
+            <div style="font-size: 12.5px; color: var(--muted);">Классический 2D-платформер, отлично работает в портативе и доке.</div>
+            <div class="game-meta"><span class="chip accent">NSP + Update</span><span class="chip mint">60 FPS</span></div>
+          </div>
+          <div class="game-card g-wonder">
+            <div class="game-title">Super Mario Bros. Wonder</div>
+            <div style="font-size: 12.5px; color: var(--muted);">Лучше с профилем PowerTools (SMT OFF, GPU 1000–1200 MHz).</div>
+            <div class="game-meta"><span class="chip accent">NSP + Update</span><span class="chip mint">60 FPS</span></div>
+          </div>
+          <div class="game-card g-metroid">
+            <div class="game-title">Metroid Dread</div>
+            <div style="font-size: 12.5px; color: var(--muted);">Очень плавный экшен-платформер, минимум нагрузки на батарею.</div>
+            <div class="game-meta"><span class="chip accent">NSP + Update</span><span class="chip mint">60 FPS</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Шпаргалка кнопок -->
+    <section id="shortcuts" class="section reveal">
+      <div class="section-title"><span class="num">2</span> Быстрая шпаргалка кнопок</div>
+      <div class="card">
+        <div class="keys-grid">
+          <div class="key-card"><div class="key-combo"><kbd>•••</kbd> → <span>розетка</span></div><div class="key-desc">Быстрое меню: Decky Loader, PowerTools и лимиты FPS/TDP.</div></div>
+          <div class="key-card"><div class="key-combo"><kbd>Steam</kbd> + <kbd>B</kbd></div><div class="key-desc">Зажать на 3 сек — принудительно закрыть зависшую игру.</div></div>
+          <div class="key-card"><div class="key-combo"><kbd>Steam</kbd> + <kbd>X</kbd></div><div class="key-desc">Вызвать экранную клавиатуру в любой момент.</div></div>
+          <div class="key-card"><div class="key-combo"><kbd>Steam</kbd> + <kbd>Прав. стик</kbd></div><div class="key-desc">Курсор мыши в меню эмулятора (клик — <kbd>R2</kbd>).</div></div>
+          <div class="key-card"><div class="key-combo"><kbd>Steam</kbd> + <kbd>R1</kbd></div><div class="key-desc">Сделать скриншот (сохраняется в медиатеку Steam).</div></div>
+          <div class="key-card"><div class="key-combo"><kbd>Steam</kbd> + <kbd>L1</kbd></div><div class="key-desc">Экранная лупа (удобно читать мелкий текст в Desktop Mode).</div></div>
+          <div class="key-card"><div class="key-combo"><kbd>Громкость +</kbd> + <kbd>Питание</kbd></div><div class="key-desc">Вход в BIOS (на выключенном деке, до звукового сигнала).</div></div>
+          <div class="key-card"><div class="key-combo"><kbd>Громкость -</kbd> + <kbd>Питание</kbd></div><div class="key-desc">Boot Manager (меню выбора диска / загрузки).</div></div>
+          <div class="key-card"><div class="key-combo"><kbd>Громкость -</kbd> + <kbd>•••</kbd> + <kbd>Питание</kbd></div><div class="key-desc">Аварийный сброс BIOS/CMOS к заводским (данные целы).</div></div>
+          <div class="key-card"><div class="key-combo"><kbd>Питание (10 сек)</kbd></div><div class="key-desc">Жёсткое выключение при полном зависании системы.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Разгон, BIOS и PowerTools (всё в одном логичном разделе) -->
+    <section id="tuning" class="section reveal">
+      <div class="section-title"><span class="num">3</span> Безопасный разгон и настройка производительности</div>
+
+      <div class="card">
+        <div class="subhead">Почему наш метод безопасен + симулятор нагрузки (TDP)</div>
+        <div class="mode-switch">
+          <button class="mode-btn active-safe" id="btnSafe" onclick="setCompareMode('safe')">Наш метод: Андервольт + Тюнинг</button>
+          <button class="mode-btn" id="btnDanger" onclick="setCompareMode('danger')">Классический разгон (как НЕ делаем)</button>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box"><div class="metric-label"><span>Напряжение</span><span class="metric-val" id="mVolt">-20 mV (ниже)</span></div><div class="bar-track"><div class="bar-fill" id="bVolt" style="width: 38%; background: var(--mint);"></div></div></div>
+          <div class="metric-box"><div class="metric-label"><span>Нагрев и шум</span><span class="metric-val" id="mTemp">-5…-8 °C</span></div><div class="bar-track"><div class="bar-fill" id="bTemp" style="width: 42%; background: var(--mint);"></div></div></div>
+          <div class="metric-box"><div class="metric-label"><span>Стабильность FPS</span><span class="metric-val" id="mFps">Высокая</span></div><div class="bar-track"><div class="bar-fill" id="bFps" style="width: 88%; background: var(--accent);"></div></div></div>
+          <div class="metric-box"><div class="metric-label"><span>Ресурс батареи</span><span class="metric-val" id="mSafe">100% безопасно</span></div><div class="bar-track"><div class="bar-fill" id="bSafe" style="width: 95%; background: var(--mint);"></div></div></div>
+        </div>
+
+        <div class="compare-note" id="compareNote">
+          <strong>Почему это работает:</strong> с завода процессоры идут с запасом по напряжению. Убирая лишние милливольты (андервольт), мы снижаем нагрев — консоль не упирается в температурный потолок и дольше держит максимальные частоты.
+        </div>
+
+        <div class="slider-panel">
+          <div class="slider-head">
+            <span>Симулятор эффекта в игре (подвиньте нагрузку TDP):</span>
+            <span style="color: var(--accent); font-family: ui-monospace, monospace;" id="tdpVal">12 W</span>
+          </div>
+          <input type="range" min="5" max="15" step="1" value="12" class="range-styled" id="tdpSlider" oninput="updateTdp(this.value)" />
+          <div class="live-stats">
+            <div class="stat-pill"><div class="s-lbl">Температура чипа</div><div><span class="s-now" id="stTemp">68 °C</span><span class="s-old" id="stTempOld">75 °C</span></div></div>
+            <div class="stat-pill"><div class="s-lbl">Шум кулера</div><div><span class="s-now" id="stFan">44%</span><span class="s-old" id="stFanOld">56%</span></div></div>
+            <div class="stat-pill"><div class="s-lbl">Автономность</div><div><span class="s-now" id="stBat">~3.3 ч</span><span class="s-old" id="stBatOld">~2.9 ч</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="subhead">3 уровня настройки (выберите вкладку)</div>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="openTab(0, this)"><div class="t-title">1. Андервольт в BIOS</div><div class="t-sub">Симулятор + сброс</div></button>
+          <button class="tab-btn" onclick="openTab(1, this)"><div class="t-title">2. Decky + PowerTools</div><div class="t-sub">Профили и параметры</div></button>
+          <button class="tab-btn" onclick="openTab(2, this)"><div class="t-title">3. Память и Swap</div><div class="t-sub">Плавность без вылетов</div></button>
+        </div>
+
+        <!-- Tab 1: BIOS -->
+        <div class="tab-panel active">
+          <div class="bios-window">
+            <div class="bios-bar"><span>Setup Utility &gt; Advanced &gt; Overclocking</span><span>Steam Deck BIOS</span></div>
+            <div class="bios-body">
+              <div class="bios-btns">
+                <button class="uv-btn" onclick="setUv(0, this)">0 mV (Завод)</button>
+                <button class="uv-btn" onclick="setUv(-10, this)">-10 mV</button>
+                <button class="uv-btn active" onclick="setUv(-20, this)">-20 mV ★ Рекомендовано</button>
+                <button class="uv-btn" onclick="setUv(-30, this)">-30 mV (Нужен тест)</button>
+              </div>
+              <div class="bios-rows">
+                <div class="bios-cell"><span>CPU Voltage Offset</span><b id="uvCpu">-20 mV</b></div>
+                <div class="bios-cell"><span>GPU Voltage Offset</span><b id="uvGpu">-20 mV</b></div>
+                <div class="bios-cell"><span>SOC Voltage Offset</span><b id="uvSoc">-20 mV</b></div>
+              </div>
+              <div class="bios-status" id="uvStatus">
+                <strong>Золотой стандарт (-20 mV):</strong> стабильно на ~95% консолей. Нагрев ниже на 5–8 °C, кулер тише, стабильный буст в тяжёлых играх.
+              </div>
+            </div>
+          </div>
+          <ul class="steps">
+            <li><span class="step-badge">1</span><div>Выключите Steam Deck полностью, зажмите <kbd>Громкость +</kbd> и нажмите <kbd>Питание</kbd> до звукового сигнала.</div></li>
+            <li><span class="step-badge">2</span><div>Откройте <code>Setup Utility</code> → <code>Advanced</code> → <code>Overclocking</code> → <code>CPU / GPU / SOC Voltage Offset</code>.</div></li>
+            <li><span class="step-badge">3</span><div>Чтобы вернуть заводские значения, выставьте везде <code>0</code> и сохраните (<code>Exit Saving Changes</code>).</div></li>
+          </ul>
+        </div>
+
+        <!-- Tab 2: PowerTools -->
+        <div class="tab-panel">
+          <p style="font-size: 13.5px; color: var(--muted);">Открывается в игре кнопкой <kbd>•••</kbd> → <strong>розетка</strong> → <strong>PowerTools</strong>. Выберите тип игры:</p>
+          <div class="preset-row">
+            <button class="preset-chip active" onclick="setPreset('heavy', this)">Тяжёлые Switch (Wonder, Odyssey, Zelda)</button>
+            <button class="preset-chip" onclick="setPreset('light', this)">2D-платформеры (Mario U Deluxe, Dread)</button>
+            <button class="preset-chip" onclick="setPreset('steam', this)">Обычные игры Steam</button>
+          </div>
+          <div class="pt-ui">
+            <div class="pt-row"><span>SMT (многопоточность)</span><div class="pt-right"><span class="pt-pill" id="ptSmt">OFF (4 физических ядра)</span><div class="pt-toggle" id="togSmt"></div></div></div>
+            <div class="pt-row"><span>Частота GPU (Limits)</span><div class="pt-right"><div class="gpu-track"><div class="gpu-fill" id="gpuFill" style="width: 72%;"></div></div><span class="pt-pill" id="ptGpu">1000 – 1200 MHz</span></div></div>
+            <div class="pt-row"><span>Per-Game Profile</span><div class="pt-right"><span class="pt-pill" id="ptPerGame">ON (отдельный профиль)</span><div class="pt-toggle on" id="togPerGame"></div></div></div>
+            <div class="pt-row"><span>Зачем так</span><span style="font-size: 12.5px; color: var(--muted); text-align: right; max-width: 60%;" id="ptWhy">Процессор получает максимум питания, меньше просадок FPS в тяжёлых сценах.</span></div>
+          </div>
+          <ul class="steps">
+            <li><span class="step-badge">1</span><div><strong><code>Per-Game Profile</code>:</strong> включайте первым — тогда настройки сохраняются только для текущей игры.</div></li>
+            <li><span class="step-badge">2</span><div><strong><code>SMT</code> и <code>Threads</code>:</strong> <code>SMT OFF</code> оставляет 4 быстрых физических ядра (убирает микрофризы). Ползунок <code>Threads</code> ниже <code>4</code> не опускайте.</div></li>
+            <li><span class="step-badge">3</span><div><strong><code>GPU Frequency Limits</code>:</strong> ограничение <code>1000–1200 MHz</code> не даёт видеочипу «съесть» весь лимит 15 W, оставляя запас процессору.</div></li>
+            <li><span class="step-badge">4</span><div><strong><code>CPU Governor</code>:</strong> оставляйте <code>schedutil</code> (режим <code>performance</code> быстрее сажает батарею).</div></li>
+            <li><span class="step-badge">5</span><div><strong>Чего НЕ трогать и как сбросить:</strong> не крутите <code>Battery / Charge Rate</code> и <code>PPT &gt; 15W</code>. Для сброса просто выключите <code>Per-Game Profile</code>.</div></li>
+          </ul>
+        </div>
+
+        <!-- Tab 3: Swap -->
+        <div class="tab-panel">
+          <ul class="steps">
+            <li><span class="step-badge">1</span><div><strong>Увеличенный Swap + Swappiness:</strong> эмуляторы Switch активно используют RAM под кеш шейдеров. Оптимизация файла подкачки предотвращает вылеты и фризы при подгрузке уровней.</div></li>
+            <li><span class="step-badge">2</span><div><strong>Работает автоматически:</strong> всё настроено в фоне и не требует ручного вмешательства.</div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Эмуляторы, мастер самонастройки и .nsp -->
+    <section id="switch" class="section reveal">
+      <div class="section-title"><span class="num">4</span> Эмуляторы Switch, настройка и добавление игр</div>
+      <div class="card">
+        <div class="two-col">
+          <div class="emu-card">
+            <h3>Eden v0.2.1 <span class="tag">Основной</span></h3>
+            <p style="font-size: 13px; color: var(--muted);">Максимальная скорость в Mario Wonder, NSMBU Deluxe, Metroid Dread. Ключи и прошивка 23.0.0 уже установлены.</p>
+          </div>
+          <div class="emu-card">
+            <h3>Ryubing 1.4.0 <span class="tag alt">Запасной</span></h3>
+            <p style="font-size: 13px; color: var(--muted);">Высокая точность эмуляции. Если новая игра глючит в Eden — запускайте её через Ryubing.</p>
+          </div>
+        </div>
+
+        <div class="emu-helper">
+          <span><strong>Какой эмулятор выбрать?</strong></span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="uv-btn" style="padding:5px 10px; font-size:12px;" onclick="emuPick('fps')">Нужен макс. FPS</button>
+            <button class="uv-btn" style="padding:5px 10px; font-size:12px;" onclick="emuPick('bug')">Игра глючит / чёрный экран</button>
+          </div>
+          <div class="emu-ans" id="emuAns">По умолчанию запускайте игры через Eden — он быстрее на Steam Deck.</div>
+        </div>
+
+        <div class="subhead" style="margin-top: 16px;">Пошаговый мастер: как всё настроить или добавить игру самому</div>
+        <div class="wiz-steps">
+          <button class="wiz-step-btn active" onclick="setWiz(0)"><b>1</b>Формат .nsp</button>
+          <button class="wiz-step-btn" onclick="setWiz(1)"><b>2</b>Папка и Update</button>
+          <button class="wiz-step-btn" onclick="setWiz(2)"><b>3</b>Эмулятор</button>
+          <button class="wiz-step-btn" onclick="setWiz(3)"><b>4</b>В Game Mode</button>
+          <button class="wiz-step-btn" onclick="setWiz(4)"><b>5</b>Тюнинг игры</button>
+        </div>
+        <div class="wiz-prog"><div class="wiz-prog-fill" id="wizFill"></div></div>
+
+        <div class="wiz-panel active">
+          <h3>Шаг 1. Скачать правильный формат игры</h3>
+          <p style="font-size: 13.5px; color: var(--muted);">Мы ставим игры в формате <strong><code>.nsp</code></strong> (также подходит <code>.xci</code>).</p>
+          <div class="wiz-mock">
+            Подходит: <span class="hl">.nsp</span> / <span class="hl">.xci</span> (+ отдельный файл Update .nsp)<br/>
+            Не подходит: <span style="color:var(--warn);">.nsz / .xcz</span> (сжатый формат — сначала распаковать на ПК через SAK или nsz)
+          </div>
+        </div>
+
+        <div class="wiz-panel">
+          <h3>Шаг 2. Скопировать игру и поставить Update / DLC</h3>
+          <p style="font-size: 13.5px; color: var(--muted);">Переключитесь в <strong>Desktop Mode</strong> (кнопка <kbd>Steam</kbd> → Выключение → Рабочий стол).</p>
+          <div class="wiz-mock">
+            1) Файл игры (.nsp) → <span class="hl">~/Games/Switch</span> <button class="copy-btn" onclick="copyText('~/Games/Switch', this)">Копировать</button><br/>
+            2) Update/DLC в Eden: File &gt; <span class="hl">Install Files to NAND</span><br/>
+            3) Update/DLC в Ryubing: ПКМ по игре &gt; <span class="hl">Manage Title Updates</span><br/>
+            4) Ключи (на будущее): Eden <span class="hl">~/.local/share/eden/keys</span> <button class="copy-btn" onclick="copyText('~/.local/share/eden/keys', this)">Копировать</button> | Ryubing <span class="hl">~/.config/Ryujinx/system</span> <button class="copy-btn" onclick="copyText('~/.config/Ryujinx/system', this)">Копировать</button>
+          </div>
+        </div>
+
+        <div class="wiz-panel">
+          <h3>Шаг 3. Проверить настройки графики и управления</h3>
+          <p style="font-size: 13.5px; color: var(--muted);">Откройте ярлык <strong>Eden</strong> или <strong>Ryubing</strong> на рабочем столе (курсор мыши: <kbd>Steam</kbd> + <kbd>Прав. стик</kbd>).</p>
+          <div class="wiz-mock">
+            Emulation &gt; Configure:<br/>
+            ├─ Graphics API → <span class="hl">Vulkan</span> | Resolution → <span class="hl">1x</span><br/>
+            ├─ Mode         → <span class="hl">Handheld</span> (быстрее) или Docked<br/>
+            └─ Controls     → <span class="hl">Steam Deck Controller</span> (Pro Controller)
+          </div>
+        </div>
+
+        <div class="wiz-panel">
+          <h3>Шаг 4. Вывести игры с обложками в Game Mode</h3>
+          <p style="font-size: 13.5px; color: var(--muted);">В Desktop Mode закройте Steam и откройте ярлык <strong>Steam ROM Manager</strong> на рабочем столе.</p>
+          <div class="wiz-mock">
+            1) Нажмите <span class="hl">Preview</span> → <span class="hl">Parse</span> (подтянутся обложки)<br/>
+            2) Нажмите <span class="hl">Save to Steam</span> и дождитесь «Done»<br/>
+            3) Вернитесь в <span class="hl">Game Mode</span> → Библиотека → «Сторонние»
+          </div>
+        </div>
+
+        <div class="wiz-panel">
+          <h3>Шаг 5. Включить профиль PowerTools (если игра тяжёлая)</h3>
+          <p style="font-size: 13.5px; color: var(--muted);">Уже внутри игры нажмите <kbd>•••</kbd> → иконка <strong>розетки</strong> → <strong>PowerTools</strong>.</p>
+          <div class="wiz-mock">
+            [✓] <span class="hl">Per-Game Profile</span> → ON<br/>
+            [ ] <span class="hl">SMT</span> → OFF (для 3D-игр Switch)<br/>
+            GPU Frequency Limits → <span class="hl">1000 – 1200 MHz</span>
+          </div>
+        </div>
+
+        <div class="wiz-nav">
+          <button class="wiz-btn" id="wizPrev" onclick="stepWiz(-1)" disabled>← Назад</button>
+          <span style="font-size: 12.5px; color: var(--muted); font-weight: 700;" id="wizLabel">Шаг 1 из 5</span>
+          <button class="wiz-btn primary" id="wizNext" onclick="stepWiz(1)">Далее →</button>
+        </div>
+
+        <div class="warn-box">
+          <strong>Важно:</strong> оставляйте минимум <strong>10–15 ГБ</strong> свободного места на основном SSD, чтобы SteamOS стабильно работал и обновлялся.
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Аварийная памятка и FAQ -->
+    <section id="faq" class="section reveal">
+      <div class="section-title"><span class="num">5</span> Аварийная памятка и частые вопросы</div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span>Консоль зависла намертво или чёрный экран после BIOS</span><span class="arrow">▼</span></button>
+        <div class="faq-a">
+          1) Зажмите <kbd>Питание</kbd> на <strong>10 секунд</strong> (жёсткое выключение), подождите 5 сек и включите.<br/>
+          2) Если после правки BIOS экран чёрный, а кулер шумит — сделайте сброс CMOS: зажмите <kbd>Громкость -</kbd> + <kbd>•••</kbd> + <kbd>Питание</kbd> (загрузка займёт 1–2 мин, игры и данные останутся целы).
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span>Сбилась загрузка SteamOS / нужно выбрать диск загрузки</span><span class="arrow">▼</span></button>
+        <div class="faq-a">
+          Выключите дек полностью, затем зажмите <kbd>Громкость -</kbd> и нажмите <kbd>Питание</kbd> — откроется <strong>Boot Manager</strong>, где можно выбрать <code>SteamOS</code>.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span>Накрутил лишнего в PowerTools — игра тормозит сильнее</span><span class="arrow">▼</span></button>
+        <div class="faq-a">
+          Нажмите <kbd>•••</kbd> → розетка → <strong>PowerTools</strong> и выключите <code>Per-Game Profile</code> (или верните <code>SMT: ON</code> и <code>GPU: Auto</code>). Сброс действует мгновенно без перезагрузки.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span>После обновления SteamOS пропала «розетка» Decky Loader</span><span class="arrow">▼</span></button>
+        <div class="faq-a">
+          Перейдите в Desktop Mode и запустите ярлык <strong><code>Install Decky</code></strong> на рабочем столе — плагин обновится за минуту, настройки PowerTools сохранятся.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span>Игра в Eden вылетает, артефачит или лагает первые 1–2 минуты</span><span class="arrow">▼</span></button>
+        <div class="faq-a">
+          • <strong>Лаги в первые 1–2 минуты</strong> — норма: эмулятор компилирует шейдеры, дальше пойдёт плавно.<br/>
+          • <strong>Вылеты или артефакты</strong> — попробуйте запасной <strong>Ryubing</strong>, проверьте что файл <code>.nsp</code>, либо очистите кеш в Eden: ПКМ по игре → <code>Remove → Remove Shader Cache</code>.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span>Не работают кнопки / геймпад или нет звука в игре Switch</span><span class="arrow">▼</span></button>
+        <div class="faq-a">
+          1) В <strong>Game Mode</strong> нажмите кнопку <kbd>Steam</kbd> → Настройки контроллера → убедитесь, что выбран стандартный шаблон геймпада (<code>Gamepad with Joystick Trackpad</code>).<br/>
+          2) Внутри <strong>Eden / Ryubing</strong> проверьте <code>Configure → Controls</code> (должен быть выбран <code>Steam Deck Controller</code>) и <code>Audio → Output Engine: Auto</code>.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span>Новая игра пишет ошибку ключей или прошивки (Keys / Firmware)</span><span class="arrow">▼</span></button>
+        <div class="faq-a">
+          Вышла очень свежая игра, которой нужны более новые ключи/прошивка. Скопируйте свежие <code>prod.keys</code> и <code>title.keys</code> в <code>~/.local/share/eden/keys</code> (Eden) и <code>~/.config/Ryujinx/system</code> (Ryubing), а архив прошивки установите через <code>Tools → Install Firmware</code>.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span>Дек сильно греется и шумит кулер даже в простых играх</span><span class="arrow">▼</span></button>
+        <div class="faq-a">
+          Откройте <kbd>•••</kbd> → розетка → <strong>PowerTools</strong> и проверьте, не включён ли <code>CPU Governor: performance</code> или завышенные лимиты частот глобально (при выключенном <code>Per-Game Profile</code>). Также загляните в BIOS (<kbd>Громкость +</kbd> + <kbd>Питание</kbd>) — убедитесь, что андервольт <code>-20 mV</code> не сбросился после обновления.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span>Закончилось место на SSD / как удалить игру или кеш</span><span class="arrow">▼</span></button>
+        <div class="faq-a">
+          Перейдите в Desktop Mode и удалите ненужные файлы из <code>~/Games/Switch</code> (или перенесите на microSD и укажите новый путь в Eden/Ryubing). Держите минимум <strong>10–15 ГБ</strong> свободными на основном SSD.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span>Удалённая помощь (RustDesk) — запасной сервер</span><span class="arrow">▼</span></button>
+        <div class="faq-a">
+          Если стандартный сервер RustDesk не подключается (из-за блокировок), откройте в <strong>RustDesk</strong> меню <code>⋮</code> (рядом с ID) → <strong>Настройки → Сеть → ID/Сервер ретрансляции</strong> (нажмите «Разблокировать», если потребуется) и заполните поля:<br/><br/>
+          • <strong>ID-сервер:</strong> <code>hbbs.kini24.ru</code><br/>
+          • <strong>Сервер ретрансляции:</strong> <code>hbbs.kini24.ru</code><br/>
+          • <strong>API-сервер:</strong> <code>https://hbbs.kini24.ru</code><br/>
+          • <strong>Ключ (Key):</strong> <code>5ynWOd+6mBA6H98kIpE5WKzkZVe7xmAshY6oFo3u1V8=</code><br/><br/>
+          Сохраните, вернитесь на главный экран и пришлите <strong>ID</strong> и <strong>одноразовый пароль</strong>.
+        </div>
+      </div>
+
+      <!-- Генератор диагностического отчёта -->
+      <div class="diag-box">
+        <div class="subhead" style="margin-bottom: 6px;">Автоматический сбор диагностического отчёта</div>
+        <p style="font-size: 13.5px; color: var(--muted); margin-bottom: 10px;">
+          На самом <strong>Steam Deck</strong> ничего заполнять вручную не нужно:
+        </p>
+        <ul class="steps" style="margin-top: 0; margin-bottom: 14px;">
+          <li><span class="step-badge">1</span><div>Перейдите в <strong>Desktop Mode</strong> и дважды нажмите ярлык <strong><code>Собрать отчёт для мастера</code></strong> на рабочем столе.</div></li>
+          <li><span class="step-badge">2</span><div>Скрипт <strong>сам соберёт</strong> всё нужное (модель, SteamOS, BIOS, температуры, место, swap, игры, конфиги, статус Decky/PowerTools и логи ошибок Eden/Ryubing) в файл <code>~/Desktop/steamdeck_report.txt</code> и покажет ссылку (и QR-код) для телефона.</div></li>
+          <li><span class="step-badge">3</span><div>Откройте эту ссылку <strong>на телефоне</strong> (в том же Wi-Fi) → нажмите <strong>«Скопировать отчёт»</strong> → вставьте прямо в Авито / Telegram.</div></li>
+        </ul>
+
+        <div style="font-size: 12.5px; color: var(--muted); margin-bottom: 8px; font-weight: 700;">Если открыли памятку с телефона — быстрая мини-форма для сообщения:</div>
+        <div class="diag-row">
+          <input class="diag-input" id="dGame" type="text" placeholder="Какая игра / узел (например, Mario Wonder)" />
+          <input class="diag-input" id="dNote" type="text" placeholder="Что именно произошло (текст ошибки / симптом)" />
+        </div>
+        <div class="diag-actions">
+          <button class="wiz-btn primary" onclick="buildDiagReport(this)">Скопировать короткий отчёт</button>
+          <button class="wiz-btn" onclick="downloadDiagReport()">Скачать .txt</button>
+        </div>
+        <textarea class="diag-out" id="diagOut" readonly></textarea>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Steam Deck • Настройка эмуляции Switch (Eden + Ryubing) и безопасная оптимизация производительности
+    </footer>
+  </div>
+
+  <script>
+    const scrollBar = document.getElementById('scrollBar');
+    const navLinks = Array.from(document.querySelectorAll('#stickyNav a'));
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      scrollBar.style.width = ((h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100) + '%';
+      let current = sections[0];
+      for (const s of sections) { if (s.getBoundingClientRect().top <= 130) current = s; }
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
+    }, { passive: true });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    function setCompareMode(mode) {
+      const btnSafe = document.getElementById('btnSafe'), btnDanger = document.getElementById('btnDanger');
+      const mVolt = document.getElementById('mVolt'), mTemp = document.getElementById('mTemp'), mFps = document.getElementById('mFps'), mSafe = document.getElementById('mSafe');
+      const bVolt = document.getElementById('bVolt'), bTemp = document.getElementById('bTemp'), bFps = document.getElementById('bFps'), bSafe = document.getElementById('bSafe');
+      const note = document.getElementById('compareNote');
+      if (mode === 'safe') {
+        btnSafe.className = 'mode-btn active-safe'; btnDanger.className = 'mode-btn';
+        mVolt.textContent = '-20 mV (ниже)'; mTemp.textContent = '-5…-8 °C'; mFps.textContent = 'Высокая'; mSafe.textContent = '100% безопасно';
+        bVolt.style.width = '38%'; bVolt.style.background = 'var(--mint)';
+        bTemp.style.width = '42%'; bTemp.style.background = 'var(--mint)';
+        bFps.style.width = '88%';  bFps.style.background = 'var(--accent)';
+        bSafe.style.width = '95%'; bSafe.style.background = 'var(--mint)';
+        note.style.borderLeftColor = 'var(--mint)';
+        note.innerHTML = '<strong>Почему это работает:</strong> с завода процессоры идут с запасом по напряжению. Убирая лишние милливольты (андервольт), мы снижаем нагрев — консоль не упирается в температурный потолок и дольше держит максимальные частоты.';
+      } else {
+        btnSafe.className = 'mode-btn'; btnDanger.className = 'mode-btn active-danger';
+        mVolt.textContent = 'Завышено (+TDP)'; mTemp.textContent = '85–95 °C (шум)'; mFps.textContent = 'Троттлинг'; mSafe.textContent = 'Выше износ';
+        bVolt.style.width = '92%'; bVolt.style.background = 'var(--warn)';
+        bTemp.style.width = '94%'; bTemp.style.background = 'var(--warn)';
+        bFps.style.width = '60%';  bFps.style.background = 'var(--warn)';
+        bSafe.style.width = '34%'; bSafe.style.background = 'var(--warn)';
+        note.style.borderLeftColor = 'var(--warn)';
+        note.innerHTML = '<strong>Почему так НЕ делаем:</strong> снятие лимитов питания и завышение частот резко греет батарею и цепь питания, кулер воет на 100%, а процессор всё равно сбрасывает частоты от перегрева.';
+      }
+    }
+
+    function updateTdp(w) {
+      w = Number(w);
+      document.getElementById('tdpVal').textContent = w + ' W';
+      const tOld = Math.round(48 + w * 2.25), tNew = Math.round(tOld - (3 + (w - 5) * 0.4));
+      const fOld = Math.min(95, Math.round(22 + w * 2.85)), fNew = Math.max(18, Math.round(fOld - (5 + (w - 5) * 0.95)));
+      const bOld = (40 / (w + 1.8)).toFixed(1), bNew = (40 / (w + 0.35)).toFixed(1);
+      document.getElementById('stTemp').textContent = tNew + ' °C'; document.getElementById('stTempOld').textContent = tOld + ' °C';
+      document.getElementById('stFan').textContent = fNew + '%'; document.getElementById('stFanOld').textContent = fOld + '%';
+      document.getElementById('stBat').textContent = '~' + bNew + ' ч'; document.getElementById('stBatOld').textContent = '~' + bOld + ' ч';
+    }
+    updateTdp(12);
+
+    function openTab(idx, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active'); document.querySelectorAll('.tab-panel')[idx].classList.add('active');
+    }
+
+    function setUv(val, btn) {
+      document.querySelectorAll('.uv-btn').forEach(b => b.classList.remove('active', 'active-warn'));
+      btn.classList.add(val === -30 ? 'active-warn' : 'active');
+      const txt = val === 0 ? '0 mV' : val + ' mV';
+      document.getElementById('uvCpu').textContent = txt; document.getElementById('uvGpu').textContent = txt; document.getElementById('uvSoc').textContent = txt;
+      const st = document.getElementById('uvStatus');
+      if (val === 0) {
+        st.style.background = 'rgba(26,159,255,0.08)'; st.style.borderColor = 'rgba(26,159,255,0.3)'; st.style.color = '#d5ecff';
+        st.innerHTML = '<strong>Заводские настройки (0 mV):</strong> полная стабильность, но чуть выше нагрев и шум кулера.';
+      } else if (val === -10) {
+        st.style.background = 'rgba(0,212,170,0.08)'; st.style.borderColor = 'rgba(0,212,170,0.25)'; st.style.color = '#d6fff4';
+        st.innerHTML = '<strong>Мягкий профиль (-10 mV):</strong> абсолютная стабильность, минус 2–4 °C и тише вентилятор.';
+      } else if (val === -20) {
+        st.style.background = 'rgba(0,212,170,0.11)'; st.style.borderColor = 'rgba(0,212,170,0.38)'; st.style.color = '#d6fff4';
+        st.innerHTML = '<strong>Золотой стандарт (-20 mV):</strong> стабильно на ~95% консолей. Нагрев ниже на 5–8 °C, кулер тише, стабильный буст.';
+      } else {
+        st.style.background = 'rgba(245,184,65,0.10)'; st.style.borderColor = 'rgba(245,184,65,0.38)'; st.style.color = '#ffefc8';
+        st.innerHTML = '<strong>Агрессивный (-30 mV):</strong> нужен долгий тест стабильности. При вылете или чёрном экране откатите на -20 mV или сбросьте CMOS.';
+      }
+    }
+
+    function setPreset(type, btn) {
+      document.querySelectorAll('.preset-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      const smt = document.getElementById('ptSmt'), togSmt = document.getElementById('togSmt');
+      const gpu = document.getElementById('ptGpu'), gpuFill = document.getElementById('gpuFill');
+      const pg = document.getElementById('ptPerGame'), togPg = document.getElementById('togPerGame'), why = document.getElementById('ptWhy');
+      if (type === 'heavy') {
+        smt.textContent = 'OFF (4 физических ядра)'; togSmt.classList.remove('on');
+        gpu.textContent = '1000 – 1200 MHz'; gpuFill.style.width = '72%';
+        pg.textContent = 'ON (отдельный профиль)'; togPg.classList.add('on');
+        why.textContent = 'Процессор получает максимум питания, меньше просадок FPS в тяжёлых сценах.';
+      } else if (type === 'light') {
+        smt.textContent = 'ON (или OFF при микролагах)'; togSmt.classList.add('on');
+        gpu.textContent = 'Auto / 800 – 1000 MHz'; gpuFill.style.width = '54%';
+        pg.textContent = 'ON (отдельный профиль)'; togPg.classList.add('on');
+        why.textContent = '2D-платформеры легко держат 60 FPS даже на сниженных частотах — дек почти не греется.';
+      } else {
+        smt.textContent = 'ON (по умолчанию)'; togSmt.classList.add('on');
+        gpu.textContent = 'Auto (штатный режим)'; gpuFill.style.width = '100%';
+        pg.textContent = 'OFF (глобально по умолчанию)'; togPg.classList.remove('on');
+        why.textContent = 'Обычные ПК-игры из Steam сами оптимально распределяют нагрузку на все потоки.';
+      }
+    }
+
+    function emuPick(kind) {
+      document.getElementById('emuAns').textContent = kind === 'fps'
+        ? '→ Запускайте в Eden v0.2.1 (+ включите PowerTools: SMT OFF, GPU 1000–1200 MHz).'
+        : '→ Переключите игру на Ryubing 1.4.0 — у него выше точность эмуляции и меньше графических багов.';
+    }
+
+    let wizIdx = 0;
+    function setWiz(i) {
+      wizIdx = Math.max(0, Math.min(4, i));
+      document.querySelectorAll('.wiz-step-btn').forEach((b, idx) => b.classList.toggle('active', idx === wizIdx));
+      document.querySelectorAll('.wiz-panel').forEach((p, idx) => p.classList.toggle('active', idx === wizIdx));
+      document.getElementById('wizFill').style.width = ((wizIdx + 1) / 5 * 100) + '%';
+      document.getElementById('wizLabel').textContent = `Шаг ${wizIdx + 1} из 5`;
+      document.getElementById('wizPrev').disabled = wizIdx === 0;
+      const nxt = document.getElementById('wizNext');
+      nxt.disabled = wizIdx === 4; nxt.textContent = wizIdx === 4 ? 'Готово ✓' : 'Далее →';
+    }
+    function stepWiz(d) { setWiz(wizIdx + d); }
+
+    function toggleFaq(btn) { btn.parentElement.classList.toggle('open'); }
+
+    function generateReportText() {
+      const game = (document.getElementById('dGame').value || 'не указана').trim();
+      const note = (document.getElementById('dNote').value || 'не указано').trim();
+      const dt = new Date().toLocaleString('ru-RU');
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'unknown';
+      const scr = `${window.screen.width}x${window.screen.height} (DPR ${window.devicePixelRatio || 1})`;
+      return [
+        '=== ОБРАЩЕНИЕ STEAM DECK ===',
+        `Дата: ${dt} (${tz})`,
+        `Игра / узел: ${game}`,
+        `Что произошло: ${note}`,
+        `Устройство открытия: ${scr} | Потоки: ${navigator.hardwareConcurrency || 'n/a'} | ${navigator.platform || 'unknown'}`
+      ].join('\n');
+    }
+
+    function buildDiagReport(btn) {
+      const txt = generateReportText();
+      const out = document.getElementById('diagOut');
+      out.style.display = 'block';
+      out.value = txt;
+      copyText(txt, btn);
+    }
+
+    function downloadDiagReport() {
+      const txt = generateReportText();
+      const out = document.getElementById('diagOut');
+      out.style.display = 'block';
+      out.value = txt;
+      const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'steamdeck_report.txt';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function copyText(text, btn) {
+      const done = () => {
+        const old = btn.textContent; btn.textContent = 'Скопировано!'; btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = old; btn.classList.remove('copied'); }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else { fallbackCopy(text, done); }
+    }
+    function fallbackCopy(text, done) {
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); done();
+    }
+
+    document.querySelectorAll('.game-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(600px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+  </script>
+</body>
+</html>
