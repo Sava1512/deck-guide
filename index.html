@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
   <title>Steam Deck — Памятка: Безопасный разгон и Nintendo Switch</title>
   <style>
     :root {
@@ -21,15 +22,21 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
+
+    /* Ambient animated background */
+    .bg-glow {
+      position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(26, 159, 255, 0.19), transparent 34%),
+        radial-gradient(circle at 82% 24%, rgba(0, 212, 170, 0.15), transparent 32%),
+        radial-gradient(circle at 52% 84%, rgba(155, 123, 255, 0.12), transparent 38%);
+      animation: bgDrift 14s ease-in-out infinite alternate;
+    }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(26, 159, 255, 0.16), transparent 36%),
-        radial-gradient(circle at 88% 16%, rgba(0, 212, 170, 0.13), transparent 34%),
-        radial-gradient(circle at 50% 88%, rgba(155, 123, 255, 0.10), transparent 42%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.58;
       min-height: 100vh;
@@ -82,9 +89,10 @@
 
     h1 {
       font-size: clamp(25px, 4vw, 36px); font-weight: 850; letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 10px;
-      background: linear-gradient(135deg, #ffffff 30%, #9fd7ff 70%, #7ff5db 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      color: #f4f8ff;
+      text-shadow: 0 2px 26px rgba(26, 159, 255, 0.30);
     }
+    h1 .hl-grad { color: #36e6c3; text-shadow: 0 0 22px rgba(0, 212, 170, 0.45); }
     .hero p { color: var(--muted); font-size: 14.5px; max-width: 550px; }
     .deck-hero-art { display: flex; justify-content: center; }
     .deck-svg { width: 100%; max-width: 280px; filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.55)); animation: floatDeck 5s ease-in-out infinite; }
@@ -122,10 +130,13 @@
 
     /* Installed + Games */
     .installed-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 10px; }
+    .card:hover { border-color: rgba(26, 159, 255, 0.28); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32), 0 0 20px rgba(26, 159, 255, 0.08); }
     .installed-item {
       background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: 14px; padding: 12px 14px; display: flex; gap: 11px; align-items: flex-start;
+      transition: transform 0.25s, border-color 0.25s, background 0.25s;
     }
+    .installed-item:hover { transform: translateY(-2px); border-color: rgba(0, 212, 170, 0.35); background: rgba(255, 255, 255, 0.055); }
     .ico-box {
       flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
       background: rgba(26, 159, 255, 0.14); border: 1px solid rgba(26, 159, 255, 0.25); color: var(--accent);
@@ -399,13 +410,16 @@
     .footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 34px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.07); opacity: 0.85; }
 
     @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes bgDrift { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(2%, -2%) scale(1.06); } }
     @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(0, 212, 170, 0.7); } 70% { box-shadow: 0 0 0 8px rgba(0, 212, 170, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 212, 170, 0); } }
     @keyframes floatDeck { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-    @keyframes shimmer { 0%, 60% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    @keyframes shimmer { 0%, 55% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    @keyframes scrPulse { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
   </style>
 </head>
 <body>
+  <div class="bg-glow" aria-hidden="true"></div>
   <div class="scroll-bar" id="scrollBar"></div>
 
   <div class="container">
@@ -413,7 +427,7 @@
     <header class="hero">
       <div>
         <div class="badge"><span class="pulse-dot"></span> Steam Deck • Персональная памятка</div>
-        <h1>Безопасный разгон и Nintendo Switch</h1>
+        <h1>Безопасный разгон и <span class="hl-grad">Nintendo Switch</span></h1>
         <p>
           Структурированный гид: что уже установлено на Вашем Steam Deck, как работает безопасный андервольт,
           как управлять профилями PowerTools, добавлять новые игры в <code>.nsp</code> и решать любые сбои.
@@ -843,8 +857,12 @@
 
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    }, { threshold: 0.01 });
+    document.querySelectorAll('.reveal').forEach(el => {
+      io.observe(el);
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.98) el.classList.add('visible');
+    });
+    setTimeout(() => document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible')), 900);
 
     function setCompareMode(mode) {
       const btnSafe = document.getElementById('btnSafe'), btnDanger = document.getElementById('btnDanger');
